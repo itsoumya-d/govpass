@@ -135,3 +135,71 @@ console.log(result.complianceAuditStatus); // 'PASS'
 
 - Kernel-level eBPF network packet tracing is not supported; spans must be instrumented at the application or gateway layer.
 - Trace sampling policies across extremely high-volume streams (>100k requests/sec) require external OpenTelemetry collector aggregation.
+
+---
+
+## Verify-and-Repair Quality Loop
+
+The `IntakeResultVerifier` and `IntakeRepairLoop` (`lib/verify-repair.ts`) review intake reconciliation records against a declarative quality rubric, remediate mechanical defects across iterative passes, maintain an append-only JSONL audit ledger, and flag non-mechanical faults for human review.
+
+### Quality Scoring Rubric
+
+The verifier scores intake outputs across four checks defined in `lib/rubric.json`:
+
+| Check ID | Description | Weight | Passing Criteria |
+|---|---|---|---|
+| `schema_integrity` | Payload completeness | 25 | `applicantId`, `status`, `confidenceScore`, `discrepancies`, and `auditLog` exist and match types |
+| `status_consistency` | State machine & safety invariants | 30 | Status matches valid enum (`APPROVED`, `FLAGGED`, `REJECTED`, `INCOMPLETE`); auto-submission disabled if blocking discrepancies exist |
+| `confidence_bounds` | Confidence score range | 20 | `confidenceScore` is a valid number bounded between 0.0 and 1.0 |
+| `audit_completeness` | Audit log integrity | 25 | Valid ISO timestamp, non-negative `rulesEvaluated`, and non-empty `verdict` |
+
+Minimum passing score: **80 / 100**.
+
+### Before & After Repair Example
+
+#### Input (Defective Payload)
+```typescript
+const defectiveIntakeResult = {
+  applicantId: 'app-9872',
+  status: ' approved ', // unnormalized casing
+  eligibleForAutoSubmission: true, // unsafe: blocking discrepancy present
+  confidenceScore: 1.45, // out of range > 1.0
+  discrepancies: [
+    {
+      field: 'incomeVariance',
+      severity: 'blocking',
+      declaredValue: 20000,
+      evidenceValue: 45000,
+      reason: 'Blocking disparity',
+      remediationAction: 'Provide updated W-2',
+    },
+  ],
+  auditLog: {
+    timestamp: '', // missing timestamp
+    rulesEvaluated: -1, // invalid count
+    verdict: 'Initial intake',
+  },
+};
+
+// Initial verification score: 55 / 100 (FAIL)
+```
+
+#### Output (After Repair Loop)
+```typescript
+import { repairIntakeResult } from '@/lib/verify-repair';
+
+const outcome = repairIntakeResult(defectiveIntakeResult);
+
+console.log(outcome.passed); // true
+console.log(outcome.score);  // 100 / 100
+console.log(outcome.rounds); // 1
+console.log(outcome.result.status); // 'FLAGGED' (safely downgraded)
+console.log(outcome.result.eligibleForAutoSubmission); // false
+console.log(outcome.result.confidenceScore); // 1.0 (clamped)
+console.log(outcome.ledger);
+// ["{\"round\":1,\"timestamp\":\"2026-11-29T...\",\"scoreBefore\":55,\"scoreAfter\":100,\"passed\":true,\"fixesApplied\":[...]}"]
+```
+
+### Non-Mechanical Fault Handling
+Non-mechanical defects (such as missing applicant IDs or unparseable corrupted statuses) are never fabricated or guessed. These entries are preserved as-is and emitted in `reportedIssues` for human review.
+
