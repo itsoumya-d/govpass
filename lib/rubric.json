@@ -1,0 +1,27 @@
+{
+  "name": "govpass_intake_output_rubric",
+  "version": "1.0.0",
+  "minPassingScore": 80,
+  "checks": [
+    {
+      "id": "schema_integrity",
+      "weight": 25,
+      "description": "Top-level keys applicantId, status, confidenceScore, discrepancies, auditLog exist"
+    },
+    {
+      "id": "status_consistency",
+      "weight": 30,
+      "description": "Status matches enum and auto-submission is false when blocking discrepancies exist"
+    },
+    {
+      "id": "confidence_bounds",
+      "weight": 20,
+      "description": "confidenceScore is a number between 0.0 and 1.0"
+    },
+    {
+      "id": "audit_completeness",
+      "weight": 25,
+      "description": "auditLog contains timestamp, non-negative rulesEvaluated, and verdict"
+    }
+  ]
+}
