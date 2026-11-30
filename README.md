@@ -292,6 +292,57 @@ console.log(cdr.auditChecksum);   // 64-character SHA-256 hash
 - In-memory aggregation operates per batch session; multi-day long-running sessions spanning gigabytes of telemetry should stream into partitioned cloud storage.
 - Real-time hardware meter clock synchronization drift beyond ±1 hour should be calibrated via NTP before ingestion.
 
+## Deterministic Solution Verifier & Reproducible Task Environment
+
+The `Deterministic Solution Verifier` (`lib/deterministic-solution-verifier.ts`) evaluates candidate software solutions across reproducible development and evaluation harnesses. It enforces operational bounds, validates invariant rules, and deterministically identifies and rejects incomplete or hard-coded approaches.
+
+### Capabilities
+- **Anti-Hardcoding Detection**: Evaluates candidate source code for static value returns without conditional branching and identifies test output mirroring.
+- **Completeness Verification**: Ensures 100% test passing rates and verifies assertion counts meet configured safety thresholds.
+- **Resource Boundary Enforcement**: Audits execution duration and memory allocation against strict ceiling limits.
+- **Deterministic Cryptographic Signature**: Generates a 64-bit reproducible hexadecimal digest over the evaluation trace.
+
+### Runnable Example
+```typescript
+import {
+  verifyCandidateSolution,
+  CandidateArtifact,
+  VerifierConfig,
+} from './lib/deterministic-solution-verifier';
+
+const config: VerifierConfig = {
+  maxDurationMs: 3000,
+  maxMemoryBytes: 64 * 1024 * 1024,
+  minAssertionsCount: 5,
+  forbidLiteralHardcoding: true,
+};
+
+const candidate: CandidateArtifact = {
+  solutionId: 'eval-opt-104',
+  taskCategory: 'performance_optimization',
+  diffOrSource: `
+    export function batchFilter(items: number[]): number[] {
+      return items.filter((x) => x % 2 === 0);
+    }
+  `,
+  runtimeDurationMs: 145,
+  runtimeMemoryBytes: 8 * 1024 * 1024,
+  testResults: [
+    { testId: 't-1', name: 'filters odd numbers', passed: true, durationMs: 20, assertionsCount: 3 },
+    { testId: 't-2', name: 'handles empty input', passed: true, durationMs: 15, assertionsCount: 2 },
+  ],
+};
+
+const report = verifyCandidateSolution(candidate, config);
+console.log(report.verdict);                 // 'ACCEPTED'
+console.log(report.confidenceScore);         // 1.0
+console.log(report.deterministicSignature);  // '3a7f8b91c02e5d41'
+```
+
+### Limitations
+- Static analysis heuristics identify common non-procedural shortcuts; full formal semantic verification requires symbolic execution or model checking.
+- Resource profiling metrics rely on runtime harness reporters and should be isolated within containerized sandboxes for untrusted code execution.
+
 ## Use it from an agent
 
 To use GovPass benefits intake reconciliation and eligibility verification from Claude Code, Codex, or Cursor:
