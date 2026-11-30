@@ -238,4 +238,59 @@ console.log(result.mitigation.immediateWorkaround);
 - Incident log analysis covers common container runtime exits, dpkg/apt package conflicts, kernel panics, and security policy denials.
 - Custom proprietary hardware kernel drivers require manual vendor diagnostic review.
 
+## Telemetry Stream Verifier & Metering Event Reconciliation Engine
+
+`verifyTelemetryBatch` and `batchReconcileStreams` validate, reorder, and aggregate high-throughput distributed event streams (meter readings, transit/energy voucher consumption, device voltage/current telemetry) into verified Charge Detail Records (CDR) with dynamic tariff pricing and anomaly detection:
+
+```typescript
+import {
+  verifyTelemetryBatch,
+  TelemetryReading,
+  TariffRateConfig,
+} from '@/lib/telemetry-stream-verifier';
+
+const readings: TelemetryReading[] = [
+  {
+    sessionId: 'sess-alpha-101',
+    meterId: 'meter-grid-01',
+    timestamp: '2026-11-30T10:00:00.000Z',
+    meterValueKwh: 120.0,
+    voltageV: 230,
+    currentA: 16,
+  },
+  {
+    sessionId: 'sess-alpha-101',
+    meterId: 'meter-grid-01',
+    timestamp: '2026-11-30T10:30:00.000Z',
+    meterValueKwh: 135.5,
+    voltageV: 231,
+    currentA: 16,
+  },
+];
+
+const tariff: TariffRateConfig = {
+  baseRatePerKwh: 0.35,
+  peakRatePerKwh: 0.50,
+  peakHoursUtc: [17, 18, 19, 20],
+  currency: 'EUR',
+};
+
+const cdr = await verifyTelemetryBatch(readings, tariff);
+console.log(cdr.status);          // 'COMPLETED'
+console.log(cdr.totalKwh);        // 15.5
+console.log(cdr.totalCost);       // 5.43 EUR
+console.log(cdr.auditChecksum);   // 64-character SHA-256 hash
+```
+
+### Key Capabilities
+- **Out-of-Order Stream Ingestion:** Automatically sorts incoming event batches chronologically and handles identical timestamp intervals.
+- **Protocol Anomaly Detection:** Detects negative initial values, meter rollbacks (`METER_ROLLBACK`), voltage threshold violations (`VOLTAGE_OUT_OF_BOUNDS`), and current spikes (`CURRENT_OVERLOAD`).
+- **Dynamic Tariff Rating:** Segregates peak versus off-peak consumption windows according to configurable UTC schedules.
+- **Deterministic Cryptographic Audit Hash:** Computes a canonical SHA-256 audit digest across immutable session parameters.
+
+### Limitations
+- In-memory aggregation operates per batch session; multi-day long-running sessions spanning gigabytes of telemetry should stream into partitioned cloud storage.
+- Real-time hardware meter clock synchronization drift beyond ±1 hour should be calibrated via NTP before ingestion.
+
+
 
