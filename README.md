@@ -203,3 +203,39 @@ console.log(outcome.ledger);
 ### Non-Mechanical Fault Handling
 Non-mechanical defects (such as missing applicant IDs or unparseable corrupted statuses) are never fabricated or guessed. These entries are preserved as-is and emitted in `reportedIssues` for human review.
 
+## Cloud Support Incident Diagnostics & Release Lifecycle Timeline Engine
+
+`SupportIncidentAnalyzer` evaluates infrastructure failure traces (container OOM crashes, package dependency conflicts, kernel regressions, configuration drift), maps upstream release lifecycle stages, and generates customer-facing communications and operational mitigations:
+
+```typescript
+import { SupportIncidentAnalyzer } from '@/lib/support-incident-analyzer';
+
+const analyzer = new SupportIncidentAnalyzer();
+
+const result = analyzer.analyzeIncident({
+  incidentId: 'inc-9901',
+  severity: 'p1_outage',
+  affectedService: 'identity-verification-worker',
+  environment: 'production',
+  logTrace: 'FATAL: container died with exit code 137, cgroup out of memory, oomkilled by linux kernel',
+  packageContext: {
+    packageName: 'verification-daemon',
+    installedVersion: '2.4.1',
+    lifecycleStage: 'qa_verification',
+  },
+  reportedAtMs: Date.now() - 3600000,
+  slaTargetHours: 4,
+});
+
+console.log(result.rootCause); // 'container_runtime_fault'
+console.log(result.slaStatus); // 'on_track'
+console.log(result.customerSummary.estimatedFixWindowDays); // { minDays: 2, maxDays: 5 }
+console.log(result.mitigation.immediateWorkaround);
+// 'Scale container memory limit ceiling and restart pods with increased cgroup limit'
+```
+
+### Limits and Coverage
+- Incident log analysis covers common container runtime exits, dpkg/apt package conflicts, kernel panics, and security policy denials.
+- Custom proprietary hardware kernel drivers require manual vendor diagnostic review.
+
+
