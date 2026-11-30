@@ -1,0 +1,15 @@
+[
+  {
+    "documentId": "doc-w2",
+    "documentType": "tax_return",
+    "extractedIncome": 42300,
+    "extractedTaxYear": "2024",
+    "confidence": "high"
+  },
+  {
+    "documentId": "doc-dl",
+    "documentType": "id_card",
+    "extractedState": "CA",
+    "confidence": "high"
+  }
+]

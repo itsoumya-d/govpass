@@ -292,5 +292,11 @@ console.log(cdr.auditChecksum);   // 64-character SHA-256 hash
 - In-memory aggregation operates per batch session; multi-day long-running sessions spanning gigabytes of telemetry should stream into partitioned cloud storage.
 - Real-time hardware meter clock synchronization drift beyond ±1 hour should be calibrated via NTP before ingestion.
 
+## Use it from an agent
+
+To use GovPass benefits intake reconciliation and eligibility verification from Claude Code, Codex, or Cursor:
+1. Install or copy the skill: `cp -r skills/intake-reconcile ~/.claude/skills/`
+2. Run automated intake verification: "Reconcile applicant app-9872 against W-2 and state ID documents using govpass"
+
 
 
