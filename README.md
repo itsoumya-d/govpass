@@ -343,6 +343,30 @@ console.log(report.deterministicSignature);  // '3a7f8b91c02e5d41'
 - Static analysis heuristics identify common non-procedural shortcuts; full formal semantic verification requires symbolic execution or model checking.
 - Resource profiling metrics rely on runtime harness reporters and should be isolated within containerized sandboxes for untrusted code execution.
 
+## Mobile QA & Live-Ops Release Gate
+
+`lib/mobile-qa-release-gate.ts` provides `evaluateMobileQARelease()` to validate cross-platform mobile builds (`ios`, `android`) across prototype-to-live-ops release stages against FPS floors, crash-free SLAs, locale coverage, and open defect severity with reproduction step enforcement.
+
+### Runnable Example
+
+```typescript
+import { evaluateMobileQARelease } from './lib/mobile-qa-release-gate';
+
+const report = evaluateMobileQARelease(
+  { buildId: 'rc-101', stage: 'release_candidate', targetPlatforms: ['ios', 'android'], requiredLocales: ['en'], minFps: 55, minCrashFreeRate: 0.995 },
+  [
+    { deviceId: 'iphone-15', platform: 'ios', osVersion: '18.1', observedFps: 60, crashFreeRate: 0.999, smokePassed: true, verifiedLocales: ['en'] },
+    { deviceId: 'pixel-8', platform: 'android', osVersion: '15', observedFps: 58, crashFreeRate: 0.998, smokePassed: true, verifiedLocales: ['en'] },
+  ],
+  [],
+);
+console.log(report.verdict, report.releaseDigest); // 'GO'
+```
+
+### Limits and Not Covered Yet
+
+- Automated device-farm video capture and binary profiling remain delegated to external test runners (Appium / Maestro).
+
 ## Use it from an agent
 
 To use GovPass benefits intake reconciliation and eligibility verification from Claude Code, Codex, or Cursor:
