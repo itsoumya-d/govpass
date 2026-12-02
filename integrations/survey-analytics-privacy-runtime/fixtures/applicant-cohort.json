@@ -1,0 +1,22 @@
+[
+  {
+    "cohort": "CA-standard",
+    "profile": { "applicantId": "app-101", "householdSize": 2, "annualIncome": 42000, "state": "CA", "taxYear": "2024" },
+    "evidence": [{ "documentId": "doc-1", "documentType": "tax_return", "extractedIncome": 42500, "extractedState": "CA", "extractedTaxYear": "2024", "confidence": "high" }]
+  },
+  {
+    "cohort": "CA-standard",
+    "profile": { "applicantId": "app-102", "householdSize": 3, "annualIncome": 51000, "state": "CA", "taxYear": "2024" },
+    "evidence": [{ "documentId": "doc-2", "documentType": "tax_return", "extractedIncome": 50800, "extractedState": "CA", "extractedTaxYear": "2024", "confidence": "high" }]
+  },
+  {
+    "cohort": "CA-standard",
+    "profile": { "applicantId": "app-103", "householdSize": 1, "annualIncome": 36000, "state": "CA", "taxYear": "2024" },
+    "evidence": [{ "documentId": "doc-3", "documentType": "tax_return", "extractedIncome": 35900, "extractedState": "CA", "extractedTaxYear": "2024", "confidence": "high" }]
+  },
+  {
+    "cohort": "NY-small",
+    "profile": { "applicantId": "app-201", "householdSize": 2, "annualIncome": 47000, "state": "NY", "taxYear": "2024" },
+    "evidence": [{ "documentId": "doc-4", "documentType": "tax_return", "extractedIncome": 47200, "extractedState": "NY", "extractedTaxYear": "2024", "confidence": "high" }]
+  }
+]
