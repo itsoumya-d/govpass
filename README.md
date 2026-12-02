@@ -437,5 +437,12 @@ Pairs GovPass intake reconciliation (`reconcileIntakeRecord`) with [GhostSearch]
 node integrations/ghostsearch/example.mjs --ghostsearch=../ghostsearch/dist/index.js
 ```
 
+## Combined with Survey Analytics Privacy Runtime (`integrations/survey-analytics-privacy-runtime/`)
+
+Pairs GovPass intake reconciliation (`reconcileIntakeRecord`) with [survey-analytics-privacy-runtime](https://github.com/itsoumya-d/survey-analytics-privacy-runtime) (`PrivacyEnforcer`) to aggregate applicant cohort metrics while enforcing country k-anonymity thresholds:
+```bash
+node integrations/survey-analytics-privacy-runtime/example.mjs --runtime=../survey-analytics-privacy-runtime
+```
+
 
 
