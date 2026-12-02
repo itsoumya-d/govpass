@@ -373,5 +373,12 @@ To use GovPass benefits intake reconciliation and eligibility verification from 
 1. Install or copy the skill: `cp -r skills/intake-reconcile ~/.claude/skills/`
 2. Run automated intake verification: "Reconcile applicant app-9872 against W-2 and state ID documents using govpass"
 
+## Combined with GhostSearch (`integrations/ghostsearch/`)
+
+Pairs GovPass intake reconciliation (`reconcileIntakeRecord`) with [GhostSearch](https://github.com/itsoumya-d/ghostsearch) client-side document retrieval to fetch cited policy guidance for discrepancies without duplicating search code:
+```bash
+node integrations/ghostsearch/example.mjs --ghostsearch=../ghostsearch/dist/index.js
+```
+
 
 

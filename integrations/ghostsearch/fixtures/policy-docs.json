@@ -1,0 +1,26 @@
+[
+  {
+    "id": "pol-income-tolerance",
+    "title": "Income Tolerance and Withholding Variance Policy",
+    "category": "reconciliation",
+    "content": "Approve minor income variance up to 5 percent or 600 dollars when W-2 withholding explains declared gross discrepancy."
+  },
+  {
+    "id": "pol-state-residency",
+    "title": "State Residency Documentation Guide",
+    "category": "identity",
+    "content": "Verify state postal jurisdiction using current government ID card or utility bill matching applicant profile state."
+  },
+  {
+    "id": "pol-snap-eligibility",
+    "title": "SNAP Nutrition Assistance Thresholds",
+    "category": "benefits",
+    "content": "Households meeting 130 percent Federal Poverty Level gross income criteria qualify for expedited SNAP guidance."
+  },
+  {
+    "id": "pol-checklist",
+    "title": "Standard Intake Verification Checklist",
+    "category": "general",
+    "content": "Confirm non-empty applicant ID, recent tax year documents, and state residency match before auto-submission."
+  }
+]
