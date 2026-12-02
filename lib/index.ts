@@ -6,3 +6,4 @@ export * from './telemetry-stream-verifier';
 export * from './deterministic-solution-verifier';
 export * from './mobile-qa-release-gate';
 export * from './llm-workflow-gateway';
+export * from './platform-release-check';
