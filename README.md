@@ -407,6 +407,29 @@ console.log(res.cacheHit, res.auditHash);
 - Caches responses and tracks sliding rate-limit windows in memory for single-instance runtimes; multi-replica clusters should plug a distributed store such as Redis ahead of the adapter.
 - Evaluates request/response invariants around injected async provider adapters rather than shipping hard-coded vendor SDK credentials.
 
+## Platform Release & Documentation Parity Gate
+
+`lib/platform-release-check.ts` provides `evaluatePlatformRelease` to verify full-stack service releases across CI stage pass/coverage thresholds, security scans, non-destructive DB migration rules, and endpoint documentation parity.
+
+### Runnable Example
+```typescript
+import { evaluatePlatformRelease } from './lib/platform-release-check';
+
+const decision = await evaluatePlatformRelease({
+  serviceName: 'internal-portal-api',
+  version: '1.4.0',
+  changedEndpoints: ['POST /api/enrollments'],
+  documentedEndpoints: ['POST /api/enrollments'],
+  ciStages: [{ name: 'unit-tests', passed: true, coveragePct: 90 }],
+  migrations: [],
+  securityScanPassed: true,
+});
+console.log(decision.ready, decision.releaseDigest);
+```
+
+### Limits
+- Checks declared CI/migration manifests and an optional async documentation probe rather than running live container builds or cloud deployments directly.
+
 ## Combined with GhostSearch (`integrations/ghostsearch/`)
 
 Pairs GovPass intake reconciliation (`reconcileIntakeRecord`) with [GhostSearch](https://github.com/itsoumya-d/ghostsearch) client-side document retrieval to fetch cited policy guidance for discrepancies without duplicating search code:
