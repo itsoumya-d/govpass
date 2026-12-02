@@ -373,6 +373,40 @@ To use GovPass benefits intake reconciliation and eligibility verification from 
 1. Install or copy the skill: `cp -r skills/intake-reconcile ~/.claude/skills/`
 2. Run automated intake verification: "Reconcile applicant app-9872 against W-2 and state ID documents using govpass"
 
+## Scalable LLM API Workflow Gateway
+
+`lib/llm-workflow-gateway.ts` provides `LlmWorkflowGateway` to mediate backend LLM integrations (`chat`, `summarization`, `workflow_automation`, `recommendation`) with role/feature RBAC, sliding-window rate limits, idempotent TTL response caching, primary/fallback provider routing, and deterministic audit digests.
+
+### Runnable Example
+```typescript
+import { LlmWorkflowGateway } from './lib/llm-workflow-gateway';
+
+const gateway = new LlmWorkflowGateway(
+  {
+    allowedRoles: ['engineer'],
+    allowedFeatures: ['summarization', 'workflow_automation'],
+    maxPromptChars: 2000,
+    maxTokensCeiling: 1000,
+    rateLimitPerMinute: 30,
+  },
+  async () => ({ model: 'primary-v1', content: 'Incident summary ready.', tokensUsed: 64 }),
+);
+
+const res = await gateway.execute({
+  requestId: 'req-101',
+  userId: 'user-7',
+  role: 'engineer',
+  feature: 'summarization',
+  prompt: 'Summarize deployment latency changes.',
+  maxTokens: 256,
+});
+console.log(res.cacheHit, res.auditHash);
+```
+
+### Limits
+- Caches responses and tracks sliding rate-limit windows in memory for single-instance runtimes; multi-replica clusters should plug a distributed store such as Redis ahead of the adapter.
+- Evaluates request/response invariants around injected async provider adapters rather than shipping hard-coded vendor SDK credentials.
+
 ## Combined with GhostSearch (`integrations/ghostsearch/`)
 
 Pairs GovPass intake reconciliation (`reconcileIntakeRecord`) with [GhostSearch](https://github.com/itsoumya-d/ghostsearch) client-side document retrieval to fetch cited policy guidance for discrepancies without duplicating search code:
