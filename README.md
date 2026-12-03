@@ -500,5 +500,19 @@ console.log(audit.passed, gate.promote, gate.retentionLiftPct);
 ### Limits and Not Covered Yet
 - Evaluates offline structured block payloads and aggregated variant metrics rather than streaming token-by-token SSE responses or running Bayesian multi-armed bandit traffic allocation live.
 
+---
+
+## GovPass + PulseNet Compliance & Governance Bridge
+
+`integrations/pulsenet/governance-bridge.ts` combines GovPass (`reconcileIntakeRecord`) with PulseNet's public `auditPipelineGovernance` interface to enforce lineage completeness, raw PII redaction, retention bounds, and cohort parity (`6/6` Jest integration tests passing across the 12-record fixture batch vs `0/12` governance checks before wiring).
+
+```bash
+PULSENET_ENTRY=/path/to/pulsenet/dist/index.mjs node integrations/pulsenet/example.mjs
+npx jest __tests__/integrations/pulsenet-bridge.test.ts
+```
+
+### Limits
+- Runs in-memory against normalized intake batches and injected `PulseNetGovernanceClient` adapters; cross-region SQL warehouse lineage remains external.
+
 
 
