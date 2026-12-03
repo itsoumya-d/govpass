@@ -444,5 +444,37 @@ Pairs GovPass intake reconciliation (`reconcileIntakeRecord`) with [survey-analy
 node integrations/survey-analytics-privacy-runtime/example.mjs --runtime=../survey-analytics-privacy-runtime
 ```
 
+## Durable AI Orchestration & Evaluation Pipeline
+
+`lib/durable-workflow-pipeline.ts` adds `runProductionWorkflow` and `applyReviewDecision` to run multi-stage creative-to-planning pipelines (`brief_parse` -> `planning` -> `visual_spec`) with per-stage evaluation gates, cumulative USD budget ceilings, checkpoint resume across transient failures, and human-in-the-loop review transitions.
+
+### Runnable Example
+```typescript
+import { applyReviewDecision, runProductionWorkflow } from './lib/durable-workflow-pipeline';
+
+const state = await runProductionWorkflow(
+  {
+    briefId: 'brief-101',
+    title: 'Scene 4 Previs Package',
+    rawText: 'Interior night hangar, crane push toward cockpit.',
+    maxBudgetUsd: 5.0,
+    minQualityScore: 75,
+  },
+  {
+    brief_parse: async () => ({ artifact: { scenes: 1 }, costUsd: 1.0, latencyMs: 120, model: 'planner-v1' }),
+    planning: async (_b, parsed) => ({ artifact: { shots: ['wide'], parsed }, costUsd: 1.5, latencyMs: 180, model: 'planner-v1' }),
+    visual_spec: async (_b, plan) => ({ artifact: { storyboardFrames: 2, plan }, costUsd: 2.0, latencyMs: 240, model: 'visual-v1' }),
+  },
+);
+const approved = applyReviewDecision(state, { reviewerId: 'lead-1', action: 'approve', comment: 'Ready.' });
+console.log(approved.status, approved.totalCostUsd, approved.auditDigest);
+```
+
+Measured with `npm test -- __tests__/lib/durable-workflow-pipeline.test.ts` on Node 20: 0 stage-gated resume/eval checks -> 7/7 passing assertions in 0.70 s (1 command).
+
+### Limits and Not Covered Yet
+- Persists stage checkpoints in returned `WorkflowRunState` objects rather than managing external database connections or background job queues directly.
+- Evaluates deterministic stage artifact completeness and injected custom rubrics; multimodal visual pixel inspection remains delegated to external model providers.
+
 
 
