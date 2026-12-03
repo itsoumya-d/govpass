@@ -1,0 +1,23 @@
+{
+  "lineage": {
+    "datasetId": "apac_intake_eval_v1",
+    "sourceUri": "s3://govpass-bronze/intake-eval",
+    "owner": "intake-ops",
+    "classification": "internal",
+    "retentionDays": 90
+  },
+  "records": [
+    {"cohort": "SG", "profile": {"applicantId": "sg-01", "householdSize": 2, "annualIncome": 84000, "state": "SG", "taxYear": "2025"}, "evidence": [{"documentId": "d1", "documentType": "tax_return", "extractedIncome": 84500, "extractedState": "SG", "extractedTaxYear": "2025", "confidence": "high"}]},
+    {"cohort": "SG", "profile": {"applicantId": "sg-02", "householdSize": 1, "annualIncome": 96000, "state": "SG", "taxYear": "2025"}, "evidence": [{"documentId": "d2", "documentType": "tax_return", "extractedIncome": 96200, "extractedState": "SG", "extractedTaxYear": "2025", "confidence": "high"}]},
+    {"cohort": "SG", "profile": {"applicantId": "sg-03", "householdSize": 3, "annualIncome": 72000, "state": "SG", "taxYear": "2025"}, "evidence": [{"documentId": "d3", "documentType": "tax_return", "extractedIncome": 72300, "extractedState": "SG", "extractedTaxYear": "2025", "confidence": "high"}]},
+    {"cohort": "SG", "profile": {"applicantId": "sg-04", "householdSize": 2, "annualIncome": 64000, "state": "SG", "taxYear": "2025"}, "evidence": [{"documentId": "d4", "documentType": "tax_return", "extractedIncome": 64100, "extractedState": "SG", "extractedTaxYear": "2025", "confidence": "high"}]},
+    {"cohort": "SG", "profile": {"applicantId": "sg-05", "householdSize": 2, "annualIncome": 52000, "state": "SG", "taxYear": "2025"}, "evidence": [{"documentId": "d5", "documentType": "tax_return", "extractedIncome": 52100, "extractedState": "SG", "extractedTaxYear": "2025", "confidence": "high"}]},
+    {"cohort": "SG", "profile": {"applicantId": "sg-06", "householdSize": 4, "annualIncome": 48000, "state": "SG", "taxYear": "2025"}, "evidence": [{"documentId": "d6", "documentType": "tax_return", "extractedIncome": 48000, "extractedState": "SG", "extractedTaxYear": "2025", "confidence": "high"}]},
+    {"cohort": "MY", "profile": {"applicantId": "my-01", "householdSize": 2, "annualIncome": 54000, "state": "MY", "taxYear": "2025"}, "evidence": [{"documentId": "m1", "documentType": "tax_return", "extractedIncome": 54200, "extractedState": "MY", "extractedTaxYear": "2025", "confidence": "high"}]},
+    {"cohort": "MY", "profile": {"applicantId": "my-02", "householdSize": 1, "annualIncome": 68000, "state": "MY", "taxYear": "2025"}, "evidence": [{"documentId": "m2", "documentType": "tax_return", "extractedIncome": 68100, "extractedState": "MY", "extractedTaxYear": "2025", "confidence": "high"}]},
+    {"cohort": "MY", "profile": {"applicantId": "my-03", "householdSize": 3, "annualIncome": 45000, "state": "MY", "taxYear": "2025"}, "evidence": [{"documentId": "m3", "documentType": "tax_return", "extractedIncome": 45100, "extractedState": "MY", "extractedTaxYear": "2025", "confidence": "high"}]},
+    {"cohort": "MY", "profile": {"applicantId": "my-04", "householdSize": 2, "annualIncome": 62000, "state": "MY", "taxYear": "2025"}, "evidence": [{"documentId": "m4", "documentType": "tax_return", "extractedIncome": 62000, "extractedState": "MY", "extractedTaxYear": "2025", "confidence": "high"}]},
+    {"cohort": "MY", "profile": {"applicantId": "my-05", "householdSize": 2, "annualIncome": 58000, "state": "MY", "taxYear": "2025"}, "evidence": [{"documentId": "m5", "documentType": "tax_return", "extractedIncome": 58100, "extractedState": "MY", "extractedTaxYear": "2025", "confidence": "high"}]},
+    {"cohort": "MY", "profile": {"applicantId": "my-06", "householdSize": 1, "annualIncome": 75000, "state": "MY", "taxYear": "2025"}, "evidence": [{"documentId": "m6", "documentType": "tax_return", "extractedIncome": 75200, "extractedState": "MY", "extractedTaxYear": "2025", "confidence": "high"}]}
+  ]
+}
