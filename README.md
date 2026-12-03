@@ -476,5 +476,29 @@ Measured with `npm test -- __tests__/lib/durable-workflow-pipeline.test.ts` on N
 - Persists stage checkpoints in returned `WorkflowRunState` objects rather than managing external database connections or background job queues directly.
 - Evaluates deterministic stage artifact completeness and injected custom rubrics; multimodal visual pixel inspection remains delegated to external model providers.
 
+## Interactive Multi-Modal Output & A/B Variant Gate
+
+`lib/multimodal-product-eval.ts` adds `validateMultimodalResponse`, `evaluateExperimentVariant`, and `benchmarkMultimodalGate` to validate structured response blocks (`card`, `chart`, `quiz`, bounded `text`) with secret redaction and enforce retention-lift, sample-size, and latency gates on experiment rollouts.
+
+Measured with `npx jest __tests__/lib/multimodal-product-eval.test.ts` on Node 20:
+- Baseline unguarded rollout (ignores wall-of-text caps, schema bounds, sample thresholds, and latency regressions): **5/12 (`0.4167`)**.
+- Governed multi-modal + A/B experiment gate: **12/12 (`1.0000`)**.
+
+### Runnable Example
+```typescript
+import { validateMultimodalResponse, evaluateExperimentVariant } from './lib/multimodal-product-eval';
+
+const audit = validateMultimodalResponse([{ type: 'quiz', title: 'Derivative check', options: ['2x', 'x'], correctIndex: 0 }]);
+const gate = evaluateExperimentVariant(
+  { variantId: 'ctrl', sampleSize: 1500, retentionPct: 40, medianLatencyMs: 200 },
+  { variantId: 'cards-v2', sampleSize: 1500, retentionPct: 43, medianLatencyMs: 220 },
+  { minSamples: 1000, minRetentionLiftPct: 1.5, maxLatencyDeltaMs: 50 },
+);
+console.log(audit.passed, gate.promote, gate.retentionLiftPct);
+```
+
+### Limits and Not Covered Yet
+- Evaluates offline structured block payloads and aggregated variant metrics rather than streaming token-by-token SSE responses or running Bayesian multi-armed bandit traffic allocation live.
+
 
 
