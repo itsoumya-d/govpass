@@ -8,3 +8,4 @@ export * from './mobile-qa-release-gate';
 export * from './llm-workflow-gateway';
 export * from './platform-release-check';
 export * from './multimodal-product-eval';
+export * from './event-driven-dispatch';
