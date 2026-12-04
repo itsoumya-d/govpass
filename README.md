@@ -502,6 +502,39 @@ console.log(audit.passed, gate.promote, gate.retentionLiftPct);
 
 ---
 
+## Event-Driven Microservice & API Dispatch Engine
+
+`lib/event-driven-dispatch.ts` adds `createEventDispatchPipeline`, `dispatchServiceEvent`, and `benchmarkEventDispatch` to process typed Node.js/TypeScript domain events with idempotency-key deduplication, secret-pattern and payload-byte guards, bounded retry recovery, and dead-letter routing (`dlq`).
+
+Measured on the 12-case event dispatch eval (`npx jest --watchman=false __tests__/lib/event-driven-dispatch.test.ts` / `benchmarkEventDispatch()`):
+- Before (unguarded single-shot handler without idempotency, retries, or secret/size checks): **3 / 12 (`0.25`)**.
+- After (`createEventDispatchPipeline` + `dispatchServiceEvent`): **12 / 12 (`1.00`)** (`5 delivered, 2 deduped, 1 dlq, 4 rejected`).
+
+### Runnable Example
+```typescript
+import { createEventDispatchPipeline, dispatchServiceEvent } from './lib/event-driven-dispatch';
+
+const pipeline = createEventDispatchPipeline({
+  serviceName: 'workflow-events',
+  maxRetries: 2,
+  maxPayloadBytes: 2048,
+  handler: async (evt) => ({ accepted: evt.eventId }),
+});
+const receipt = await dispatchServiceEvent(pipeline, {
+  eventId: 'evt-1',
+  eventType: 'workflow.audit.requested',
+  idempotencyKey: 'idem-1',
+  correlationId: 'corr-1',
+  payload: { step: 'verify' },
+});
+console.log(receipt.status, receipt.attempts);
+```
+
+### Limits and Not Covered Yet
+- Uses an in-memory receipt cache and injected `idempotencyLookup` adapter rather than embedding an AWS SQS, SNS, or DynamoDB SDK client directly.
+
+---
+
 ## GovPass + PulseNet Compliance & Governance Bridge
 
 `integrations/pulsenet/governance-bridge.ts` combines GovPass (`reconcileIntakeRecord`) with PulseNet's public `auditPipelineGovernance` interface to enforce lineage completeness, raw PII redaction, retention bounds, and cohort parity (`6/6` Jest integration tests passing across the 12-record fixture batch vs `0/12` governance checks before wiring).
