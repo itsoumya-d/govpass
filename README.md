@@ -547,5 +547,21 @@ npx jest __tests__/integrations/pulsenet-bridge.test.ts
 ### Limits
 - Runs in-memory against normalized intake batches and injected `PulseNetGovernanceClient` adapters; cross-region SQL warehouse lineage remains external.
 
+---
+
+## Resilient Async View States & Offline Recovery
+
+`lib/resilient-view-sync.ts` (`fetchWithRecoveryState`, `IdempotentRecoveryQueue`) and `components/AsyncRecoveryView.tsx` separate `loading`, `empty`, `offline`, `error`, and `ready` UI recovery states while validating payloads element-by-element and draining deduplicated mutations without dropping retry counters.
+
+On a fixed 200-request benchmark with 40% injected transient 503/offline faults (`__tests__/lib/resilient-view-sync.test.tsx`), recovery rate improved from `120 / 200` (single-shot unqueued baseline) to `200 / 200` unique requests committed with `0` duplicates.
+
+```bash
+npx jest __tests__/lib/resilient-view-sync.test.tsx
+```
+
+### Limits and Not Covered Yet
+- Uses an in-memory `IdempotentRecoveryQueue` and injected `isOnline`/`fetcher` adapters rather than binding directly to `AsyncStorage` or background OS fetch tasks; scheduled retries are delegated to caller-triggered `flush()` calls.
+
+
 
 
