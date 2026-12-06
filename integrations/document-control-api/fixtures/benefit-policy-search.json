@@ -1,0 +1,70 @@
+{
+  "profile": {
+    "applicantId": "app-de-9041",
+    "householdSize": 3,
+    "annualIncome": 48000,
+    "state": "CA",
+    "taxYear": "2024"
+  },
+  "evidence": [
+    {
+      "documentId": "doc-w2-9041",
+      "documentType": "tax_return",
+      "extractedIncome": 53200,
+      "extractedTaxYear": "2024",
+      "confidence": "high"
+    },
+    {
+      "documentId": "doc-id-9041",
+      "documentType": "id_card",
+      "extractedState": "CA",
+      "confidence": "high"
+    }
+  ],
+  "documents": [
+    {
+      "docId": "POL-INC-VAR-01",
+      "title": "Annual Income Variance Tolerance & Manual Audit Guideline",
+      "text": "When declared annual income differs from W-2 or tax transcript by more than 5 percent or 600 USD variance threshold, route record to caseworker review."
+    },
+    {
+      "docId": "POL-STATE-RES-02",
+      "title": "State Residency Verification & Jurisdiction Evidence Standard",
+      "text": "State residency claims require current government ID card or lease corroborating declared jurisdiction prior to benefit approval."
+    },
+    {
+      "docId": "POL-TAXYEAR-03",
+      "title": "Prior Tax Year Filing & Transcript Cutover Policy",
+      "text": "All income evidence must match declared tax year 2024 filing period; mismatched tax transcript years trigger automated hold."
+    },
+    {
+      "docId": "POL-RETENTION-04",
+      "title": "Statutory 7-Year Case File Retention & SHA-256 Hashing",
+      "text": "Verified applicant packages and intake reconciliation decisions are retained for 7 years with immutable SHA-256 content hashes."
+    },
+    {
+      "docId": "POL-PRIVACY-05",
+      "title": "PII Redaction & 72-Hour Supervisory Breach Reporting",
+      "text": "Exported audit trails must mask raw taxpayer identifiers and report unauthorized data exposure within 72 hours."
+    },
+    {
+      "docId": "POL-CHECKOUT-06",
+      "title": "Concurrent Review Lock & Caseworker Check-In Protocol",
+      "text": "Active case packets use exclusive checkout locks before amendment check-in to prevent conflicting eligibility overrides."
+    }
+  ],
+  "judgedCases": [
+    {"caseId": "c-01", "query": "annual income variance tolerance 5 percent 600", "expectedDocId": "POL-INC-VAR-01"},
+    {"caseId": "c-02", "query": "state residency verification government id card", "expectedDocId": "POL-STATE-RES-02"},
+    {"caseId": "c-03", "query": "tax year 2024 transcript filing mismatch hold", "expectedDocId": "POL-TAXYEAR-03"},
+    {"caseId": "c-04", "query": "7 years retention immutable sha256 hashes", "expectedDocId": "POL-RETENTION-04"},
+    {"caseId": "c-05", "query": "72 hours breach reporting mask taxpayer identifiers", "expectedDocId": "POL-PRIVACY-05"},
+    {"caseId": "c-06", "query": "exclusive checkout lock amendment check-in", "expectedDocId": "POL-CHECKOUT-06"},
+    {"caseId": "c-07", "query": "w-2 declared annual income caseworker review", "expectedDocId": "POL-INC-VAR-01"},
+    {"caseId": "c-08", "query": "lease corroborating declared jurisdiction approval", "expectedDocId": "POL-STATE-RES-02"},
+    {"caseId": "c-09", "query": "reconciliation decisions retained 7 years", "expectedDocId": "POL-RETENTION-04"},
+    {"caseId": "c-10", "query": "unauthorized data exposure 72 hours audit trails", "expectedDocId": "POL-PRIVACY-05"},
+    {"caseId": "c-11", "query": "conflicting eligibility overrides active case packets", "expectedDocId": "POL-CHECKOUT-06"},
+    {"caseId": "c-12", "query": "income evidence match declared tax year period", "expectedDocId": "POL-TAXYEAR-03"}
+  ]
+}

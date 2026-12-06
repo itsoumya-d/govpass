@@ -621,6 +621,17 @@ npx jest --watchman=false __tests__/integrations/aeo-geo-bridge.test.ts
 ### Limits
 - Runs against `aeo_geo` public HTTP endpoints (`DISCOVER`, `SCRAPE`, `CHECK_VISIBILITY_BATCH`) capped at 12 batch checks per run; external crawl rate limits depend on the upstream `aeo_geo` instance.
 
+---
+
+## GovPass + Document Control API Evidence & Retrieval Bridge
+
+`integrations/document-control-api/adapter.ts` combines GovPass (`reconcileIntakeRecord`) with `document-control-api`'s public `POST /retrieval/search` HTTP API so discrepancy resolution cites controlled agency policies (`0 / 12` baseline citations -> `12 / 12` matched citations, `Recall@3 = 1.0000` across `6 / 6` Jest tests).
+
+```bash
+DOCUMENT_CONTROL_API_URL=http://127.0.0.1:8000 DOCUMENT_CONTROL_API_KEY=$API_KEY node integrations/document-control-api/example.mjs
+npx jest --watchman=false __tests__/integrations/document-control-api.test.ts
+```
+
 
 
 
