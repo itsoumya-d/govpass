@@ -1,0 +1,111 @@
+{
+  "batchId": "bcs-notice-eval-10",
+  "defaultCountry": "us",
+  "sloTarget": 0.999,
+  "records": [
+    {
+      "recordId": "notice-01",
+      "channelId": 1,
+      "kind": "lower_third",
+      "durationSeconds": 45,
+      "hasCaptioning": true,
+      "isEmergency": false,
+      "profile": { "applicantId": "us-01", "householdSize": 2, "annualIncome": 52000, "state": "CA", "taxYear": "2025" },
+      "evidence": [{ "documentId": "d-01", "documentType": "tax_return", "extractedIncome": 52200, "extractedState": "CA", "extractedTaxYear": "2025", "confidence": "high" }]
+    },
+    {
+      "recordId": "notice-02",
+      "channelId": 1,
+      "kind": "commercial",
+      "durationSeconds": 120,
+      "hasCaptioning": true,
+      "isEmergency": false,
+      "profile": { "applicantId": "us-02", "householdSize": 3, "annualIncome": 48000, "state": "NY", "taxYear": "2025" },
+      "evidence": [{ "documentId": "d-02", "documentType": "tax_return", "extractedIncome": 48150, "extractedState": "NY", "extractedTaxYear": "2025", "confidence": "high" }]
+    },
+    {
+      "recordId": "notice-03",
+      "channelId": 1,
+      "kind": "notice",
+      "durationSeconds": 30,
+      "hasCaptioning": true,
+      "isEmergency": true,
+      "profile": { "applicantId": "us-03", "householdSize": 1, "annualIncome": 61000, "state": "TX", "taxYear": "2025" },
+      "evidence": [{ "documentId": "d-03", "documentType": "tax_return", "extractedIncome": 61000, "extractedState": "TX", "extractedTaxYear": "2025", "confidence": "high" }]
+    },
+    {
+      "recordId": "notice-04",
+      "channelId": 2,
+      "country": "ca",
+      "kind": "lower_third",
+      "durationSeconds": 60,
+      "hasCaptioning": true,
+      "isEmergency": false,
+      "profile": { "applicantId": "ca-04", "householdSize": 2, "annualIncome": 70000, "state": "ON", "taxYear": "2025" },
+      "evidence": [{ "documentId": "d-04", "documentType": "tax_return", "extractedIncome": 70250, "extractedState": "ON", "extractedTaxYear": "2025", "confidence": "high" }]
+    },
+    {
+      "recordId": "notice-05",
+      "channelId": 2,
+      "country": "ie",
+      "kind": "notice",
+      "durationSeconds": 40,
+      "hasCaptioning": true,
+      "isEmergency": false,
+      "profile": { "applicantId": "ie-05", "householdSize": 4, "annualIncome": 45000, "state": "IE", "taxYear": "2025" },
+      "evidence": [{ "documentId": "d-05", "documentType": "tax_return", "extractedIncome": 45100, "extractedState": "IE", "extractedTaxYear": "2025", "confidence": "high" }]
+    },
+    {
+      "recordId": "notice-06",
+      "channelId": 2,
+      "country": "nz",
+      "kind": "notice",
+      "durationSeconds": 35,
+      "hasCaptioning": true,
+      "isEmergency": false,
+      "profile": { "applicantId": "nz-06", "householdSize": 2, "annualIncome": 64000, "state": "NZ", "taxYear": "2025" },
+      "evidence": [{ "documentId": "d-06", "documentType": "tax_return", "extractedIncome": 64050, "extractedState": "NZ", "extractedTaxYear": "2025", "confidence": "high" }]
+    },
+    {
+      "recordId": "notice-07",
+      "channelId": 3,
+      "country": "nl",
+      "kind": "notice",
+      "durationSeconds": 50,
+      "hasCaptioning": true,
+      "isEmergency": false,
+      "profile": { "applicantId": "nl-07", "householdSize": 1, "annualIncome": 78000, "state": "NL", "taxYear": "2025" },
+      "evidence": [{ "documentId": "d-07", "documentType": "tax_return", "extractedIncome": 78100, "extractedState": "NL", "extractedTaxYear": "2025", "confidence": "high" }]
+    },
+    {
+      "recordId": "notice-08",
+      "channelId": 3,
+      "kind": "lower_third",
+      "durationSeconds": 25,
+      "hasCaptioning": true,
+      "isEmergency": false,
+      "profile": { "applicantId": "us-08", "householdSize": 2, "annualIncome": 55000, "state": "WA", "taxYear": "2025" },
+      "evidence": [{ "documentId": "d-08", "documentType": "tax_return", "extractedIncome": 55100, "extractedState": "WA", "extractedTaxYear": "2025", "confidence": "high" }]
+    },
+    {
+      "recordId": "notice-09",
+      "channelId": 1,
+      "kind": "notice",
+      "durationSeconds": 90,
+      "hasCaptioning": true,
+      "isEmergency": false,
+      "profile": { "applicantId": "us-09", "householdSize": 3, "annualIncome": 82000, "state": "IL", "taxYear": "2025" },
+      "evidence": [{ "documentId": "d-09", "documentType": "tax_return", "extractedIncome": 82000, "extractedState": "IL", "extractedTaxYear": "2025", "confidence": "high" }]
+    },
+    {
+      "recordId": "notice-10",
+      "channelId": 2,
+      "kind": "commercial",
+      "durationSeconds": 115,
+      "hasCaptioning": true,
+      "isEmergency": false,
+      "profile": { "applicantId": "us-10", "householdSize": 2, "annualIncome": 49000, "state": "MA", "taxYear": "2025" },
+      "evidence": [{ "documentId": "d-10", "documentType": "tax_return", "extractedIncome": 49050, "extractedState": "MA", "extractedTaxYear": "2025", "confidence": "high" }]
+    }
+  ]
+}

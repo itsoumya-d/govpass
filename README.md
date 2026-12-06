@@ -562,6 +562,21 @@ npx jest __tests__/lib/resilient-view-sync.test.tsx
 ### Limits and Not Covered Yet
 - Uses an in-memory `IdempotentRecoveryQueue` and injected `isOnline`/`fetcher` adapters rather than binding directly to `AsyncStorage` or background OS fetch tasks; scheduled retries are delegated to caller-triggered `flush()` calls.
 
+---
+
+## GovPass + Broadcast Control Service Bridge
+
+`integrations/broadcast-control-service/governance-bridge.ts` combines GovPass (`reconcileIntakeRecord`) with `broadcast-control-service`'s public compliance and reliability API (`/channels/:id/compliance/evaluate`, `/channels/:id/reliability`) to block invalid notices, over-length commercial breaks (`>120s`), missing captions, and degraded channels (`0 / 6 -> 6 / 6` Jest checks passing; `rowsIn === rowsOut + rowsRejected` invariant across 10/10 fixture rows).
+
+```bash
+BROADCAST_CONTROL_URL=http://localhost:3000 BROADCAST_CONTROL_API_KEY=$API_KEY node integrations/broadcast-control-service/example.mjs
+npx jest __tests__/integrations/broadcast-control-bridge.test.ts
+```
+
+### Limits and Not Covered Yet
+- Evaluates discrete notice batches via `BroadcastControlClient` HTTP/module adapters in memory; database-backed rundown state and live Fastify server hosting stay in `broadcast-control-service`.
+
+
 
 
 
