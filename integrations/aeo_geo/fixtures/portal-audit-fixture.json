@@ -1,0 +1,65 @@
+{
+  "websiteUrl": "https://benefits.example.gov/snap",
+  "domain": "benefits.example.gov",
+  "programKeywords": ["SNAP", "income tolerance variance"],
+  "profile": {
+    "applicantId": "app-7710",
+    "householdSize": 2,
+    "annualIncome": 38000,
+    "state": "NY",
+    "taxYear": "2024"
+  },
+  "evidence": [
+    {
+      "documentId": "doc-w2-2024",
+      "documentType": "tax_return",
+      "extractedIncome": 46500,
+      "extractedTaxYear": "2024",
+      "confidence": "high"
+    },
+    {
+      "documentId": "doc-ny-id",
+      "documentType": "id_card",
+      "extractedState": "NY",
+      "confidence": "high"
+    }
+  ],
+  "mockEndpoints": {
+    "discoveredPages": [
+      {
+        "url": "https://benefits.example.gov/snap",
+        "type": "HOMEPAGE",
+        "status": "PENDING"
+      },
+      {
+        "url": "https://benefits.example.gov/docs/income-tolerance",
+        "type": "DOCS",
+        "status": "PENDING"
+      }
+    ],
+    "scrapedByUrl": {
+      "https://benefits.example.gov/snap": {
+        "markdown": "# SNAP Eligibility Overview\nGuidance for applicants declaring household income and SNAP verification documents.",
+        "metadata": { "title": "SNAP Eligibility Overview", "statusCode": 200 }
+      },
+      "https://benefits.example.gov/docs/income-tolerance": {
+        "markdown": "# Income Tolerance Variance Policy\nExplains annual income tolerance variance reconciliation rules for SNAP applicants.",
+        "metadata": { "title": "Income Tolerance Variance Policy", "statusCode": 200 }
+      }
+    },
+    "visibilityChecks": [
+      {
+        "platform": "Gemini",
+        "rank": 1,
+        "citationFound": true,
+        "sentiment": 84
+      },
+      {
+        "platform": "ChatGPT",
+        "rank": 1,
+        "citationFound": true,
+        "sentiment": 78
+      }
+    ]
+  }
+}

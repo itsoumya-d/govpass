@@ -576,6 +576,20 @@ npx jest __tests__/integrations/broadcast-control-bridge.test.ts
 ### Limits and Not Covered Yet
 - Evaluates discrete notice batches via `BroadcastControlClient` HTTP/module adapters in memory; database-backed rundown state and live Fastify server hosting stay in `broadcast-control-service`.
 
+---
+
+## GovPass + aeo_geo Policy & Citation Audit Bridge
+
+`integrations/aeo_geo/policy-audit-bridge.ts` combines GovPass (`reconcileIntakeRecord`) with `aeo_geo`'s public `/api/ai-audit` and `/api/crawl-site` HTTP APIs to verify discovered public policy documents and answer-engine citations (`6/6` Jest integration tests passing on fixture HTTP server vs `0` automated policy citation checks before wiring).
+
+```bash
+AEO_GEO_URL=http://127.0.0.1:4100 node integrations/aeo_geo/example.mjs
+npx jest --watchman=false __tests__/integrations/aeo-geo-bridge.test.ts
+```
+
+### Limits
+- Runs against `aeo_geo` public HTTP endpoints (`DISCOVER`, `SCRAPE`, `CHECK_VISIBILITY_BATCH`) capped at 12 batch checks per run; external crawl rate limits depend on the upstream `aeo_geo` instance.
+
 
 
 
