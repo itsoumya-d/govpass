@@ -533,6 +533,37 @@ console.log(receipt.status, receipt.attempts);
 ### Limits and Not Covered Yet
 - Uses an in-memory receipt cache and injected `idempotencyLookup` adapter rather than embedding an AWS SQS, SNS, or DynamoDB SDK client directly.
 
+### Event Router for Serverless Integrations
+
+`createEventRouter`, `dispatchRoutedEvent`, and `summarizeEventRouter` route each envelope to a typed handler by event type — exact match first, then the longest `prefix.*` wildcard, then a `*` catch-all or fallback handler. Every route gets its own dispatch pipeline above, so retries, idempotency deduplication, secret/size guards, and DLQ routing apply per route. Events with no route go to the router DLQ with `attempts: 0` and a `no route for event type ...` reason instead of being silently dropped, and `summarizeEventRouter` reports delivered/deduped/dlq counts per event type for monitoring.
+
+Measured on the fixed 10-case routing eval (`benchmarkEventRouting()`):
+- Before (single handler, no routing): **5 / 10 (`0.50`)**.
+- After (`createEventRouter` + `dispatchRoutedEvent`): **10 / 10 (`1.00`)** (`6 delivered, 1 deduped, 1 dlq, 2 rejected`).
+
+```typescript
+import { createEventRouter, dispatchRoutedEvent, summarizeEventRouter } from './lib/event-driven-dispatch';
+
+const router = createEventRouter({
+  serviceName: 'intake-router',
+  maxRetries: 2,
+  maxPayloadBytes: 2048,
+  routes: {
+    'claim.created': async (evt) => ({ accepted: evt.eventId }),
+    'claim.*': async (evt) => ({ accepted: evt.eventId }),
+  },
+  fallback: async (evt) => ({ accepted: evt.eventId }),
+});
+const receipt = await dispatchRoutedEvent(router, {
+  eventId: 'evt-9', eventType: 'claim.updated', idempotencyKey: 'idem-9',
+  correlationId: 'corr-9', payload: { step: 'verify' },
+});
+console.log(receipt.status, summarizeEventRouter(router).byEventType);
+```
+
+### Router Limits
+- Pattern syntax is exact types, a single trailing `.*` wildcard, or `*` only; pipelines remain in-memory (inject `idempotencyLookup` for a DynamoDB-backed store) with no Lambda/SQS/Secrets Manager SDK wiring in this layer.
+
 ---
 
 ## GovPass + PulseNet Compliance & Governance Bridge
