@@ -632,6 +632,31 @@ DOCUMENT_CONTROL_API_URL=http://127.0.0.1:8000 DOCUMENT_CONTROL_API_KEY=$API_KEY
 npx jest --watchman=false __tests__/integrations/document-control-api.test.ts
 ```
 
+---
+
+## Reproducible Coding-Task RL Environment & Reward Verifier
+
+`lib/rl-task-env.ts` adds `evaluateTaskEpisode` and `runTaskEnvironmentEval` to grade coding-agent trajectories against reproducible environment budgets (`maxSteps`, `maxDurationMs`), mandatory named verification checks (`requiredChecks`), forbidden bypass patterns (`forbiddenPatterns`), explicit runner failure classification (`TaskEnvError`), and deterministic 64-bit episode signatures.
+
+Measured on the 12-case fixed environment benchmark (`npx jest __tests__/lib/rl-task-env.test.ts`):
+- Naive exit-code-only baseline (`exitCodeZero`): **4 / 12 (`0.3333`)** (accepts skipped checks, `--no-verify`, static `return true;` hacks, and budget overruns)
+- `evaluateTaskEpisode`: **12 / 12 (`1.0000`)** across `6 / 6` unit tests
+
+### Runnable Example
+```typescript
+import { evaluateTaskEpisode } from './lib/rl-task-env';
+
+const res = evaluateTaskEpisode(
+  { envId: 'env-retry-01', seed: 42, maxSteps: 6, maxDurationMs: 5000, requiredChecks: ['unit:queue', 'typecheck'] },
+  { trajectoryId: 'traj-1', patchDiff: 'export const ok = (n: number) => n > 0;', stepsUsed: 3, durationMs: 900, exitCodeZero: true, executedCheckResults: { 'unit:queue': true, typecheck: true } },
+);
+console.log(res.passed, res.reward, res.signature);
+```
+
+### Limits and Not Covered Yet
+- Evaluates structured episode trajectories and patch diffs deterministically in memory rather than provisioning ephemeral Docker containers or executing untrusted shell scripts directly.
+
+
 
 
 
