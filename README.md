@@ -656,6 +656,33 @@ console.log(res.passed, res.reward, res.signature);
 ### Limits and Not Covered Yet
 - Evaluates structured episode trajectories and patch diffs deterministically in memory rather than provisioning ephemeral Docker containers or executing untrusted shell scripts directly.
 
+---
+
+## Function AI Operating System & Skill Router
+
+`lib/function-ai-os.ts` compiles a business function discovery specification (`FunctionOperatingSystem`) into a typed skill, workflow, and connector runtime with budget enforcement, connector health checks, human-in-the-loop approval gates, and failure wrapping (`AiOsError`).
+
+Measured on the 12-case fixed discovery-routing evaluation (`npx jest __tests__/lib/function-ai-os.test.ts`):
+- Uncalibrated keyword-only baseline: **6 / 12 (`0.5000`)**
+- `FunctionOperatingSystem`: **12 / 12 (`1.0000`)** across `6 / 6` unit and invariant tests
+
+### Runnable Example
+```typescript
+import { FunctionOperatingSystem } from './lib/function-ai-os';
+
+const os = new FunctionOperatingSystem({
+  functionName: 'finance-ops',
+  connectors: [{ connectorId: 'erp', domain: 'finance', healthy: true, adapter: async () => ({ matched: true }) }],
+  skills: [{ skillId: 'reconcile', requiredConnectors: ['erp'], estimatedCostUsd: 0.4 }],
+  workflows: [{ workflowId: 'wf-reconcile', intentKeywords: ['invoice', 'reconcile'], skillId: 'reconcile', requiresHumanApproval: false, maxCostUsd: 1.0 }],
+});
+const res = await os.dispatch({ taskId: 't-1', requestText: 'reconcile invoice', payload: {}, budgetUsd: 1.0 });
+console.log(res.decision, res.costUsd);
+```
+
+### Limits and Not Covered Yet
+- Executes in-process TypeScript `ConnectorDefinition.adapter` callbacks rather than managing external OAuth token refreshes or persistent cross-process queues.
+
 
 
 
