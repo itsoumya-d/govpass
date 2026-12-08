@@ -1,0 +1,37 @@
+{
+  "deployment": {
+    "environmentName": "gov-prod-eu",
+    "airGapped": true,
+    "enforceTlsPostgres": true,
+    "scimBearerSecret": "9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b",
+    "oidcIssuerUrl": "https://sso.sovereign.internal",
+    "localCaBundlePath": "/etc/ssl/certs/sovereign-root-ca.pem",
+    "maxClockSkewSeconds": 60
+  },
+  "records": [
+    {
+      "applicantId": "app-iam-01",
+      "scimUserName": "ada@gov.internal",
+      "active": true,
+      "pkceVerifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk-extra",
+      "replayDetected": false,
+      "profile": { "applicantId": "app-iam-01", "householdSize": 3, "annualIncome": 42000, "state": "CA", "taxYear": "2024" },
+      "evidence": [
+        { "documentId": "w2-01", "documentType": "tax_return", "extractedIncome": 42200, "extractedTaxYear": "2024", "confidence": "high" },
+        { "documentId": "id-01", "documentType": "id_card", "extractedState": "CA", "confidence": "high" }
+      ]
+    },
+    {
+      "applicantId": "app-iam-02",
+      "scimUserName": "linus@gov.internal",
+      "active": true,
+      "pkceVerifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk-extra",
+      "replayDetected": false,
+      "profile": { "applicantId": "app-iam-02", "householdSize": 2, "annualIncome": 51000, "state": "NY", "taxYear": "2024" },
+      "evidence": [
+        { "documentId": "w2-02", "documentType": "tax_return", "extractedIncome": 51100, "extractedTaxYear": "2024", "confidence": "high" },
+        { "documentId": "id-02", "documentType": "id_card", "extractedState": "NY", "confidence": "high" }
+      ]
+    }
+  ]
+}
