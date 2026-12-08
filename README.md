@@ -683,6 +683,14 @@ console.log(res.decision, res.costUsd);
 ### Limits and Not Covered Yet
 - Executes in-process TypeScript `ConnectorDefinition.adapter` callbacks rather than managing external OAuth token refreshes or persistent cross-process queues.
 
+---
+
+## Enterprise IAM & Sovereign Preflight Gate
+
+Together, `govpass` and `enterprise-iam-scim-core` combine applicant intake document reconciliation with SCIM active directory status, OIDC PKCE/replay checks, and sovereign preflight rules via [`integrations/enterprise-iam-scim-core`](integrations/enterprise-iam-scim-core/README.md) so no income-approved claim auto-submits under an unsafe or replayed session (`baseline=2/6 -> gated=6/6`, `6/6` integration tests green).
+Run: `node integrations/enterprise-iam-scim-core/example.mjs --iam-dir=/path/to/enterprise-iam-scim-core` (or `npx jest __tests__/integrations/enterprise-iam-scim-core.test.ts`).
+Limits: Unit tests inject `IamIdentityClient` for Node-only CI, whereas `createDotnetIamClient` / `example.mjs` invoke `.NET 10` directly.
+
 
 
 
