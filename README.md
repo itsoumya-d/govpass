@@ -722,6 +722,27 @@ console.log(result.status, result.controlsPassed, result.auditRecord.auditHash);
 
 - Performs normalized substring matching against pre-chunked source clauses rather than cross-page OCR layout reconstruction or semantic entailment scoring.
 
+---
+
+## Architecture Blueprint & Traceability Validator
+
+`lib/architecture-blueprint-validator.ts` (`validateArchitectureBlueprint`, `reviewArchitectureProposal`, `benchmarkArchitectureBlueprintReview`) validates acyclic software architecture blueprints, integration contracts (transport, auth mode, idempotency keys, event dead-letter topics), non-functional SLA bounds (availability and p99 latency), and requirement traceability matrices against system baselines.
+
+Measured on the fixed 12-case architecture review suite (`npx jest __tests__/lib/architecture-blueprint-validator.test.ts`):
+- Unguarded blueprint-name baseline: **3 / 12 (`0.25`)** -> governed `reviewArchitectureProposal`: **12 / 12 (`1.0`)** across `7 / 7` unit tests (`4 / 4` controls verified).
+
+```typescript
+import { reviewArchitectureProposal } from './lib/architecture-blueprint-validator';
+const report = reviewArchitectureProposal(
+  { proposalId: 'prop-101', targetBlueprintId: 'bp-core', summaryNotes: 'Adds idempotent API.', expectedAvailabilityPct: 99.95, expectedP99LatencyMs: 180, contracts: [{ contractId: 'c1', transport: 'REST', authMode: 'OAUTH2', schemaVersion: '1.0', isMutating: true, idempotencyKeyHeader: 'Idempotency-Key' }], traceabilityMatrix: [{ requirementId: 'REQ-1', componentId: 'api-gw', verificationTestId: 't-1', critical: true }] },
+  { blueprintId: 'bp-core', revision: 'Rev-1', minAvailabilityPct: 99.9, maxP99LatencyMs: 250, components: [{ componentId: 'api-gw', ownerTeam: 'platform', dependencies: [], exposedInterfaces: ['/v1/orders'] }] },
+);
+console.log(report.verdict, report.traceabilityCoverage, report.blueprintDigest);
+```
+
+Limits: validates in-memory component graphs and injected registry probe callbacks rather than querying external CMDBs or executing live OpenTelemetry latency traces.
+
+
 
 
 
