@@ -691,6 +691,38 @@ Together, `govpass` and `enterprise-iam-scim-core` combine applicant intake docu
 Run: `node integrations/enterprise-iam-scim-core/example.mjs --iam-dir=/path/to/enterprise-iam-scim-core` (or `npx jest __tests__/integrations/enterprise-iam-scim-core.test.ts`).
 Limits: Unit tests inject `IamIdentityClient` for Node-only CI, whereas `createDotnetIamClient` / `example.mjs` invoke `.NET 10` directly.
 
+---
+
+## Citation-Backed Review & Audit Gate
+
+`lib/citation-review-gate.ts` adds `evaluateAndGateLlmOutput` to verify LLM-generated compliance claims against supplied source clauses (`docId`, `clauseRef`, verbatim excerpt normalization, and confidence thresholds) and gate release on an explicit human reviewer approval callback with a deterministic audit digest.
+
+Measured on the 6-case compliance benchmark (`npx jest __tests__/lib/citation-review-gate.test.ts`):
+- Unverified draft pass-through: **0 / 5 controls checked (`2 / 6` safe decisions)** (allows fabricated quotes and missing clauses)
+- `evaluateAndGateLlmOutput`: **5 / 5 controls checked (`6 / 6` safe decisions)** across `7 / 7` unit tests
+
+### Runnable Example
+
+```typescript
+import { evaluateAndGateLlmOutput } from './lib/citation-review-gate';
+
+const result = await evaluateAndGateLlmOutput(
+  { workflowId: 'wf-doc-audit', modelId: 'gpt-4o-compliance', requireHumanApproval: true, minReviewerConfidence: 0.8 },
+  [{ docId: 'sop-1', clauseRef: 'Section 4.1', content: 'Outputs must retain a verbatim excerpt and reviewer sign-off.' }],
+  {
+    requestId: 'req-42',
+    claims: [{ claimId: 'c1', text: 'Sign-off required.', citedDocId: 'sop-1', citedClauseRef: 'Section 4.1', quotedSpan: 'verbatim excerpt and reviewer sign-off', confidence: 0.93 }],
+  },
+  async () => ({ reviewerId: 'qa-1', decision: 'APPROVED' }),
+);
+console.log(result.status, result.controlsPassed, result.auditRecord.auditHash);
+```
+
+### Limits and Not Covered Yet
+
+- Performs normalized substring matching against pre-chunked source clauses rather than cross-page OCR layout reconstruction or semantic entailment scoring.
+
+
 
 
 
