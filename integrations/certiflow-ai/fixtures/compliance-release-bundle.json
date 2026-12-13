@@ -1,0 +1,217 @@
+{
+  "frameworkId": "soc2",
+  "minComplianceScore": 80,
+  "cleanCandidate": {
+    "profile": {
+      "applicantId": "app-sg-7012",
+      "householdSize": 2,
+      "annualIncome": 64000,
+      "state": "CA",
+      "taxYear": "2024"
+    },
+    "evidence": [
+      {
+        "documentId": "doc-w2-2024",
+        "documentType": "tax_return",
+        "extractedIncome": 64000,
+        "extractedTaxYear": "2024",
+        "confidence": "high"
+      },
+      {
+        "documentId": "doc-ca-id",
+        "documentType": "id_card",
+        "extractedState": "CA",
+        "confidence": "high"
+      }
+    ],
+    "qaSpec": {
+      "buildId": "mobile-native-2026.12.1",
+      "stage": "release_candidate",
+      "targetPlatforms": ["ios", "android"],
+      "requiredLocales": ["en"],
+      "minFps": 58,
+      "minCrashFreeRate": 0.995
+    },
+    "devices": [
+      {
+        "deviceId": "ios-16-pro",
+        "platform": "ios",
+        "osVersion": "18.2",
+        "observedFps": 60,
+        "crashFreeRate": 0.999,
+        "smokePassed": true,
+        "verifiedLocales": ["en"]
+      },
+      {
+        "deviceId": "pixel-7a-low-ram",
+        "platform": "android",
+        "osVersion": "15",
+        "observedFps": 59,
+        "crashFreeRate": 0.998,
+        "smokePassed": true,
+        "verifiedLocales": ["en"]
+      }
+    ],
+    "defects": [],
+    "controls": [
+      {
+        "controlId": "CC6.1",
+        "controlName": "Logical Access & Key Custody",
+        "workflowType": "access_control",
+        "configData": { "mfaRequired": true, "biometricStepUp": true }
+      },
+      {
+        "controlId": "CC6.7",
+        "controlName": "Transport & At-Rest Encryption",
+        "workflowType": "encryption_audit",
+        "configData": { "tlsMinVersion": "1.3", "keystoreHardwareBacked": true }
+      }
+    ]
+  },
+  "judgedCases": [
+    {
+      "caseId": "case-01-clean-pass",
+      "applicantId": "app-01",
+      "annualIncome": 64000,
+      "extractedIncome": 64000,
+      "observedFps": 60,
+      "verifyStatuses": ["pass", "pass"],
+      "exportScore": 92,
+      "expectedBaselineAllowed": true,
+      "expectedGovernedAllowed": true,
+      "rationale": "Clean intake, 60fps iOS+Android, passing controls and SOC2 score >= 80"
+    },
+    {
+      "caseId": "case-02-failing-access-control-on-approved-intake",
+      "applicantId": "app-02",
+      "annualIncome": 64000,
+      "extractedIncome": 64000,
+      "observedFps": 60,
+      "verifyStatuses": ["fail", "pass"],
+      "exportScore": 92,
+      "expectedBaselineAllowed": true,
+      "expectedGovernedAllowed": false,
+      "rationale": "Clean intake fooled baseline auto-submit while CC6.1 failed"
+    },
+    {
+      "caseId": "case-03-failing-encryption-control",
+      "applicantId": "app-03",
+      "annualIncome": 64000,
+      "extractedIncome": 64000,
+      "observedFps": 60,
+      "verifyStatuses": ["pass", "fail"],
+      "exportScore": 92,
+      "expectedBaselineAllowed": true,
+      "expectedGovernedAllowed": false,
+      "rationale": "Clean intake fooled baseline while CC6.7 encryption failed"
+    },
+    {
+      "caseId": "case-04-framework-score-below-threshold",
+      "applicantId": "app-04",
+      "annualIncome": 64000,
+      "extractedIncome": 64000,
+      "observedFps": 60,
+      "verifyStatuses": ["pass", "pass"],
+      "exportScore": 65,
+      "expectedBaselineAllowed": true,
+      "expectedGovernedAllowed": false,
+      "rationale": "Export complianceScore 65 < 80 blocks submission"
+    },
+    {
+      "caseId": "case-05-android-frame-budget-breach",
+      "applicantId": "app-05",
+      "annualIncome": 64000,
+      "extractedIncome": 64000,
+      "observedFps": 44,
+      "verifyStatuses": ["pass", "pass"],
+      "exportScore": 92,
+      "expectedBaselineAllowed": true,
+      "expectedGovernedAllowed": false,
+      "rationale": "44 FPS (>16.6ms frames) fails mobile release gate"
+    },
+    {
+      "caseId": "case-06-income-mismatch-rejected",
+      "applicantId": "app-06",
+      "annualIncome": 64000,
+      "extractedIncome": 31000,
+      "observedFps": 60,
+      "verifyStatuses": ["pass", "pass"],
+      "exportScore": 92,
+      "expectedBaselineAllowed": false,
+      "expectedGovernedAllowed": false,
+      "rationale": "Large income mismatch rejected by both intake and governed gate"
+    },
+    {
+      "caseId": "case-07-both-controls-fail",
+      "applicantId": "app-07",
+      "annualIncome": 64000,
+      "extractedIncome": 64000,
+      "observedFps": 60,
+      "verifyStatuses": ["fail", "fail"],
+      "exportScore": 50,
+      "expectedBaselineAllowed": true,
+      "expectedGovernedAllowed": false,
+      "rationale": "Multiple control failures + low SOC2 score blocked"
+    },
+    {
+      "caseId": "case-08-exact-threshold-pass",
+      "applicantId": "app-08",
+      "annualIncome": 64000,
+      "extractedIncome": 64000,
+      "observedFps": 58,
+      "verifyStatuses": ["pass", "pass"],
+      "exportScore": 80,
+      "expectedBaselineAllowed": true,
+      "expectedGovernedAllowed": true,
+      "rationale": "Exact 58 FPS and score 80 threshold passes"
+    },
+    {
+      "caseId": "case-09-zero-compliance-score",
+      "applicantId": "app-09",
+      "annualIncome": 64000,
+      "extractedIncome": 64000,
+      "observedFps": 60,
+      "verifyStatuses": ["pass", "pass"],
+      "exportScore": 0,
+      "expectedBaselineAllowed": true,
+      "expectedGovernedAllowed": false,
+      "rationale": "Zero complianceScore blocked even when controls return pass"
+    },
+    {
+      "caseId": "case-10-low-fps-and-failing-control",
+      "applicantId": "app-10",
+      "annualIncome": 64000,
+      "extractedIncome": 64000,
+      "observedFps": 40,
+      "verifyStatuses": ["fail", "pass"],
+      "exportScore": 90,
+      "expectedBaselineAllowed": true,
+      "expectedGovernedAllowed": false,
+      "rationale": "Combined mobile jank and failing control blocked"
+    },
+    {
+      "caseId": "case-11-clean-within-tolerance-pass",
+      "applicantId": "app-11",
+      "annualIncome": 64000,
+      "extractedIncome": 64250,
+      "observedFps": 60,
+      "verifyStatuses": ["pass", "pass"],
+      "exportScore": 95,
+      "expectedBaselineAllowed": true,
+      "expectedGovernedAllowed": true,
+      "rationale": "Minor withholding variance + passing mobile and SOC2 controls passes"
+    },
+    {
+      "caseId": "case-12-income-mismatch-and-failing-control",
+      "applicantId": "app-12",
+      "annualIncome": 64000,
+      "extractedIncome": 40000,
+      "observedFps": 60,
+      "verifyStatuses": ["fail", "fail"],
+      "exportScore": 45,
+      "expectedBaselineAllowed": false,
+      "expectedGovernedAllowed": false,
+      "rationale": "Both intake discrepancy and compliance failures blocked"
+    }
+  ]
+}

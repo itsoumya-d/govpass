@@ -1,0 +1,3 @@
+Together, GovPass and `certiflow-ai` combine applicant intake reconciliation and mobile release frame/crash QA gates with live `certiflow-ai` control verification (`POST /api/verify`) and framework audit exports (`GET /api/export`) (`5/12` baseline -> `12/12` governed safe decisions).
+Run: `CERTIFLOW_URL=http://127.0.0.1:3000 node integrations/certiflow-ai/example.mjs` (or `npx jest --watchman=false __tests__/integrations/certiflow-ai-bridge.test.ts`).
+Limits: Jest tests stub `certiflow-ai`'s HTTP endpoints locally in Node; live end-to-end execution requires a running `certiflow-ai` HTTP instance.

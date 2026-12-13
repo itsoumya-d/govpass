@@ -742,6 +742,15 @@ console.log(report.verdict, report.traceabilityCoverage, report.blueprintDigest)
 
 Limits: validates in-memory component graphs and injected registry probe callbacks rather than querying external CMDBs or executing live OpenTelemetry latency traces.
 
+---
+
+## Governance & Mobile Release Bridge (`certiflow-ai`)
+
+Together, `govpass` and `certiflow-ai` gate intake auto-submission and iOS/Android release candidates (`>= 58 FPS`, `<= 16.6ms` frames) against `certiflow-ai`'s live `/api/verify`, `/api/health`, and `/api/export` HTTP endpoints via [`integrations/certiflow-ai`](integrations/certiflow-ai/README.md) (`baseline=5/12 -> governed=12/12` safe decisions across 12 compliance cases).
+Run: `CERTIFLOW_URL=http://127.0.0.1:3000 node integrations/certiflow-ai/example.mjs` (or `npx jest --watchman=false __tests__/integrations/certiflow-ai-bridge.test.ts`).
+Limits: Jest integration tests run an in-process HTTP server matching `certiflow-ai` schemas; `example.mjs` requires a live `certiflow-ai` URL.
+
+
 
 
 
