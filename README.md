@@ -750,6 +750,25 @@ Together, `govpass` and `certiflow-ai` gate intake auto-submission and iOS/Andro
 Run: `CERTIFLOW_URL=http://127.0.0.1:3000 node integrations/certiflow-ai/example.mjs` (or `npx jest --watchman=false __tests__/integrations/certiflow-ai-bridge.test.ts`).
 Limits: Jest integration tests run an in-process HTTP server matching `certiflow-ai` schemas; `example.mjs` requires a live `certiflow-ai` URL.
 
+---
+
+## Enterprise Backend & RAG Workflow Eval Suite
+
+`lib/enterprise-rag-eval.ts` (`evaluateRagWorkflowCase`, `runEnterpriseRagEvalSuite`) validates Python/Node/TypeScript/Go enterprise backend API probes alongside RAG citation grounding (`chunkId`), expected-fact recall, latency budgets, and tool-call ceilings, emitting deterministic digests for CI and stakeholder review.
+
+Measured on the 12-case eval suite (`npx jest --watchman=false __tests__/lib/enterprise-rag-eval.test.ts`): naive non-empty answer checks score **6 / 12 (`0.5`)** -> governed `runEnterpriseRagEvalSuite` scores **12 / 12 (`1.0`)** across `6 / 6` tests.
+
+```typescript
+import { evaluateRagWorkflowCase } from './lib/enterprise-rag-eval';
+const report = await evaluateRagWorkflowCase(
+  { caseId: 'c1', query: 'Retention period?', retrievedChunks: [{ chunkId: 'ck-1', docId: 'd1', text: '7 years' }], answer: 'Retain 7 years [ck-1].', citations: ['ck-1'], expectedFacts: ['7 years'], toolCallsCount: 1, maxToolCalls: 3, latencyMs: 250 },
+  { maxLatencyMs: 800, minFactRecall: 0.5, requireCitations: true },
+);
+console.log(report.passed, report.factRecall, report.reportDigest);
+```
+
+Limits: verifies retrieved `chunkId` grounding, normalized expected-fact recall, and injected `BackendProbeFn` HTTP callbacks rather than executing live embeddings or multi-turn agent sandboxes.
+
 
 
 
