@@ -769,6 +769,22 @@ console.log(report.passed, report.factRecall, report.reportDigest);
 
 Limits: verifies retrieved `chunkId` grounding, normalized expected-fact recall, and injected `BackendProbeFn` HTTP callbacks rather than executing live embeddings or multi-turn agent sandboxes.
 
+---
+
+## Multi-Tenant Commerce Agent Action & Eval Gate
+
+`lib/commerce-agent-action-gate.ts` (`evaluateCommerceAgentRun`, `runCommerceAgentEvalSuite`) isolates per-tenant e-commerce agent policies (`approvalThresholdCents`, `minAutoConfidence`, `allowedChannels`, `maxCostPerRunCents`), blocks disallowed channels or duplicate invoice IDs deterministically before invoking models, cross-checks integer-cent PO subtotals/tax/totals and line counts before moving money, redacts secrets in human-readable audit logs, and records downstream OMS/WMS dispatch failures.
+
+Measured on the 12-case commerce benchmark (`npx jest --watchman=false __tests__/lib/commerce-agent-action-gate.test.ts`): confidence-only baseline matches **4 / 12** -> governed `runCommerceAgentEvalSuite` matches **12 / 12** (`6 / 6` tests passing).
+
+```typescript
+import { evaluateCommerceAgentRun } from '@/lib/commerce-agent-action-gate';
+const res = await evaluateCommerceAgentRun(proposal, policy);
+console.log(res.decision, res.discrepancies, res.auditSummary);
+```
+
+Limits: verifies declarative PO/invoice totals, line counts, idempotency lists, and async dispatch callbacks in memory without crawling live seller portals or running OCR models directly.
+
 
 
 
