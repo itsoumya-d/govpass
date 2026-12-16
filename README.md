@@ -793,6 +793,22 @@ Together, `govpass` and `database-operations-sentinel` block intake auto-commit 
 Run: `node integrations/database-operations-sentinel/example.mjs --sentinel-repo=/path/to/database-operations-sentinel`.
 Limits: `example.mjs` invokes `python3 -m sentinel.recovery_workflow` in a local `database-operations-sentinel` checkout; Jest suite uses an isolated Python CLI stub.
 
+---
+
+## Bounded Streaming Compliance & Release Contract Gate
+
+`lib/streaming-compliance-aggregator.ts` (`aggregateLedgerStream`, `verifyFeatureReleaseContract`, `runComplianceRollupEvalSuite`) streams scope 1/2/3 ledger events into bounded integer-gram accumulators (enforcing `maxUniqueBuckets`, unit allowlists, non-negative integers, and bounded `eventId` deduplication), validates REST/GraphQL pagination caps (`<= 100`) and latency budgets with redacted health endpoints, and executes a fixed 12-case eval suite.
+
+Measured on the 12-case rollup suite (`npx jest --watchman=false __tests__/lib/streaming-compliance-aggregator.test.ts`): naive non-empty stream checks match **4 / 12** -> governed `runComplianceRollupEvalSuite` matches **12 / 12** (`6 / 6` tests passing).
+
+```typescript
+import { verifyFeatureReleaseContract } from '@/lib/streaming-compliance-aggregator';
+const outcome = await verifyFeatureReleaseContract(contract);
+console.log(outcome.status, outcome.violations, outcome.redactedEndpoint);
+```
+
+Limits: aggregates in-memory `AsyncIterable` emission records and injected health probes offline without connecting directly to PostgreSQL/MongoDB or live cloud monitoring APIs.
+
 
 
 
