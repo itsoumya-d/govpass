@@ -14,3 +14,4 @@ export * from './rl-task-env';
 export * from './function-ai-os';
 export * from './architecture-blueprint-validator';
 export * from './commerce-agent-action-gate';
+export * from './streaming-compliance-aggregator';
