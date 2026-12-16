@@ -785,6 +785,14 @@ console.log(res.decision, res.discrepancies, res.auditSummary);
 
 Limits: verifies declarative PO/invoice totals, line counts, idempotency lists, and async dispatch callbacks in memory without crawling live seller portals or running OCR models directly.
 
+---
+
+## Datastore Recovery Gate (`database-operations-sentinel`)
+
+Together, `govpass` and `database-operations-sentinel` block intake auto-commit unless both applicant document reconciliation and datastore recovery preflight (`python3 -m sentinel.recovery_workflow`) report ready and human-approved (`baseline=6/12 -> combined=12/12` safe commit decisions via `npx jest --watchman=false __tests__/integrations/database-operations-sentinel.test.ts`).
+Run: `node integrations/database-operations-sentinel/example.mjs --sentinel-repo=/path/to/database-operations-sentinel`.
+Limits: `example.mjs` invokes `python3 -m sentinel.recovery_workflow` in a local `database-operations-sentinel` checkout; Jest suite uses an isolated Python CLI stub.
+
 
 
 

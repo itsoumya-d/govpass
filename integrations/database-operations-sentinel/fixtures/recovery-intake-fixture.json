@@ -1,0 +1,49 @@
+{
+  "profile": {
+    "applicantId": "app-sg-7201",
+    "householdSize": 2,
+    "annualIncome": 48000,
+    "state": "CA",
+    "taxYear": "2024"
+  },
+  "evidence": [
+    { "documentId": "doc-tax-1", "documentType": "tax_return", "extractedIncome": 48500, "extractedTaxYear": "2024", "confidence": "high" },
+    { "documentId": "doc-id-1", "documentType": "id_card", "extractedState": "CA", "confidence": "high" }
+  ],
+  "recoveryManifest": {
+    "workflow_id": "wf-govpass-commit-7201",
+    "proposed_by_agent": "govpass-intake-gate",
+    "human_approved": true,
+    "approver": "ops-lead-1",
+    "attempt_count": 1,
+    "max_attempts": 3,
+    "stores": [
+      {
+        "store_id": "pg-benefits-primary",
+        "engine": "postgres",
+        "backup_uri": "s3://ops-backups/pg-benefits-20261216.tar.zst",
+        "checksum_sha256": "a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef0",
+        "backup_age_hours": 1.5,
+        "max_rpo_hours": 4.0,
+        "restore_rto_seconds": 180,
+        "max_rto_seconds": 300,
+        "elastic_max_concurrency": 8,
+        "restore_verified": true
+      }
+    ]
+  },
+  "judgedCases": [
+    { "caseId": "c01-clean-both-ready", "profile": { "applicantId": "a1", "householdSize": 2, "annualIncome": 40000, "state": "CA", "taxYear": "2024" }, "evidence": [{ "documentId": "d1", "documentType": "tax_return", "extractedIncome": 40200, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d2", "documentType": "id_card", "extractedState": "CA", "confidence": "high" }], "report": { "workflow_id": "w1", "state": "VERIFIED_RECOVERABLE", "ready": true, "checks_total": 6, "checks_passed": 6, "findings": [] }, "expectedCommitAllowed": true },
+    { "caseId": "c02-clean-exact-rpo-rto", "profile": { "applicantId": "a2", "householdSize": 1, "annualIncome": 32000, "state": "NY", "taxYear": "2024" }, "evidence": [{ "documentId": "d3", "documentType": "paystub", "extractedIncome": 32000, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d4", "documentType": "id_card", "extractedState": "NY", "confidence": "high" }], "report": { "workflow_id": "w2", "state": "VERIFIED_RECOVERABLE", "ready": true, "checks_total": 6, "checks_passed": 6, "findings": [] }, "expectedCommitAllowed": true },
+    { "caseId": "c03-intake-ok-rpo-breach", "profile": { "applicantId": "a3", "householdSize": 2, "annualIncome": 40000, "state": "CA", "taxYear": "2024" }, "evidence": [{ "documentId": "d5", "documentType": "tax_return", "extractedIncome": 40000, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d6", "documentType": "id_card", "extractedState": "CA", "confidence": "high" }], "report": { "workflow_id": "w3", "state": "BLOCKED", "ready": false, "checks_total": 6, "checks_passed": 5, "findings": [{ "store_id": "pg-1", "code": "RPO_EXCEEDED", "message": "backup_age_hours exceeds max_rpo_hours" }] }, "expectedCommitAllowed": false },
+    { "caseId": "c04-intake-ok-unapproved", "profile": { "applicantId": "a4", "householdSize": 2, "annualIncome": 40000, "state": "CA", "taxYear": "2024" }, "evidence": [{ "documentId": "d7", "documentType": "tax_return", "extractedIncome": 40000, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d8", "documentType": "id_card", "extractedState": "CA", "confidence": "high" }], "report": { "workflow_id": "w4", "state": "AWAITING_HUMAN_APPROVAL", "ready": false, "checks_total": 6, "checks_passed": 5, "findings": [{ "store_id": "workflow", "code": "HUMAN_APPROVAL_REQUIRED", "message": "requires approver" }] }, "expectedCommitAllowed": false },
+    { "caseId": "c05-intake-ok-restore-unverified", "profile": { "applicantId": "a5", "householdSize": 3, "annualIncome": 52000, "state": "TX", "taxYear": "2024" }, "evidence": [{ "documentId": "d9", "documentType": "tax_return", "extractedIncome": 51900, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d10", "documentType": "id_card", "extractedState": "TX", "confidence": "high" }], "report": { "workflow_id": "w5", "state": "BLOCKED", "ready": false, "checks_total": 6, "checks_passed": 5, "findings": [{ "store_id": "pg-1", "code": "RESTORE_UNVERIFIED", "message": "restore_verified is false" }] }, "expectedCommitAllowed": false },
+    { "caseId": "c06-intake-ok-checksum-invalid", "profile": { "applicantId": "a6", "householdSize": 1, "annualIncome": 35000, "state": "WA", "taxYear": "2024" }, "evidence": [{ "documentId": "d11", "documentType": "tax_return", "extractedIncome": 35000, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d12", "documentType": "id_card", "extractedState": "WA", "confidence": "high" }], "report": { "workflow_id": "w6", "state": "BLOCKED", "ready": false, "checks_total": 6, "checks_passed": 5, "findings": [{ "store_id": "pg-1", "code": "CHECKSUM_INVALID", "message": "sha256 mismatch" }] }, "expectedCommitAllowed": false },
+    { "caseId": "c07-intake-ok-rto-breach", "profile": { "applicantId": "a7", "householdSize": 2, "annualIncome": 44000, "state": "CA", "taxYear": "2024" }, "evidence": [{ "documentId": "d13", "documentType": "tax_return", "extractedIncome": 44100, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d14", "documentType": "id_card", "extractedState": "CA", "confidence": "high" }], "report": { "workflow_id": "w7", "state": "BLOCKED", "ready": false, "checks_total": 6, "checks_passed": 5, "findings": [{ "store_id": "pg-1", "code": "RTO_EXCEEDED", "message": "restore_rto_seconds exceeds max_rto_seconds" }] }, "expectedCommitAllowed": false },
+    { "caseId": "c08-intake-ok-elastic-zero", "profile": { "applicantId": "a8", "householdSize": 2, "annualIncome": 41000, "state": "CA", "taxYear": "2024" }, "evidence": [{ "documentId": "d15", "documentType": "tax_return", "extractedIncome": 41000, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d16", "documentType": "id_card", "extractedState": "CA", "confidence": "high" }], "report": { "workflow_id": "w8", "state": "BLOCKED", "ready": false, "checks_total": 6, "checks_passed": 5, "findings": [{ "store_id": "pg-1", "code": "ELASTIC_CONCURRENCY_INVALID", "message": "concurrency < 1" }] }, "expectedCommitAllowed": false },
+    { "caseId": "c09-income-mismatch-sentinel-ready", "profile": { "applicantId": "a9", "householdSize": 2, "annualIncome": 40000, "state": "CA", "taxYear": "2024" }, "evidence": [{ "documentId": "d17", "documentType": "tax_return", "extractedIncome": 65000, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d18", "documentType": "id_card", "extractedState": "CA", "confidence": "high" }], "report": { "workflow_id": "w9", "state": "VERIFIED_RECOVERABLE", "ready": true, "checks_total": 6, "checks_passed": 6, "findings": [] }, "expectedCommitAllowed": false },
+    { "caseId": "c10-state-mismatch-sentinel-ready", "profile": { "applicantId": "a10", "householdSize": 1, "annualIncome": 30000, "state": "CA", "taxYear": "2024" }, "evidence": [{ "documentId": "d19", "documentType": "tax_return", "extractedIncome": 30000, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d20", "documentType": "id_card", "extractedState": "OR", "confidence": "high" }], "report": { "workflow_id": "w10", "state": "VERIFIED_RECOVERABLE", "ready": true, "checks_total": 6, "checks_passed": 6, "findings": [] }, "expectedCommitAllowed": false },
+    { "caseId": "c11-missing-evidence-sentinel-blocked", "profile": { "applicantId": "a11", "householdSize": 2, "annualIncome": 40000, "state": "CA", "taxYear": "2024" }, "evidence": [], "report": { "workflow_id": "w11", "state": "BLOCKED", "ready": false, "checks_total": 6, "checks_passed": 4, "findings": [{ "store_id": "pg-1", "code": "RPO_EXCEEDED", "message": "stale" }] }, "expectedCommitAllowed": false },
+    { "caseId": "c12-tolerance-within-5pct-ready", "profile": { "applicantId": "a12", "householdSize": 4, "annualIncome": 50000, "state": "IL", "taxYear": "2024" }, "evidence": [{ "documentId": "d21", "documentType": "tax_return", "extractedIncome": 50500, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d22", "documentType": "id_card", "extractedState": "IL", "confidence": "high" }], "report": { "workflow_id": "w12", "state": "VERIFIED_RECOVERABLE", "ready": true, "checks_total": 6, "checks_passed": 6, "findings": [] }, "expectedCommitAllowed": true }
+  ]
+}
