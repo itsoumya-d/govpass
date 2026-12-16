@@ -809,6 +809,21 @@ console.log(outcome.status, outcome.violations, outcome.redactedEndpoint);
 
 Limits: aggregates in-memory `AsyncIterable` emission records and injected health probes offline without connecting directly to PostgreSQL/MongoDB or live cloud monitoring APIs.
 
+---
+
+## Trade Quote Extraction & Self-Improving Eval Gate
+
+`lib/quote-extraction-eval.ts` (`computeCatalogQuote`, `buildRegressionCasesFromCorrections`, `evaluateQuoteReleaseGate`) validates catalog SKUs, prices quote lines in integer cents with basis-point VAT/tax calculation, promotes human edits and rejections into deterministic regression eval suites, and blocks releases when pass rates fall below `policy.minPassRate` or secret-redacted catalog probes fail.
+
+```bash
+npx jest --watchman=false __tests__/lib/quote-extraction-eval.test.ts
+```
+
+Measured on the 12-case quote benchmark (`npx jest --watchman=false __tests__/lib/quote-extraction-eval.test.ts`): unverified claimed-price baseline **`5 / 12` cases exact** -> catalog-verified eval gate **`12 / 12` cases exact** (`6 / 6` tests passing, zero input mutation).
+
+### Limits and Not Covered Yet
+- Resolves catalog SKUs and injected async pricing probes deterministically in memory rather than extracting speech-to-text audio transcripts or aerial CAD measurements directly.
+
 
 
 
