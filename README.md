@@ -824,6 +824,15 @@ Measured on the 12-case quote benchmark (`npx jest --watchman=false __tests__/li
 ### Limits and Not Covered Yet
 - Resolves catalog SKUs and injected async pricing probes deterministically in memory rather than extracting speech-to-text audio transcripts or aerial CAD measurements directly.
 
+## Runtime Admission Guard Integration (k8s-runtime-admission-guard)
+
+`govpass` pairs with [`k8s-runtime-admission-guard`](https://github.com/itsoumya-d/k8s-runtime-admission-guard) to block automated applicant intake commits whenever the runtime workload fails Pod security or jurisdiction admission rules (`6/12` intake-only baseline -> `12/12` combined gate on the eval suite).
+
+Run: `K8S_ADMISSION_GUARD_REPO=/path/to/k8s-runtime-admission-guard node integrations/k8s-runtime-admission-guard/example.mjs` (or `npx jest --watchman=false __tests__/integrations/k8s-runtime-admission-guard.test.ts`).
+
+Limits: Jest suite runs against a temporary `scripts/guard.py` stub matching its public CLI contract; `example.mjs` expects a local checkout of `k8s-runtime-admission-guard`.
+
+
 
 
 

@@ -1,0 +1,49 @@
+{
+  "country": "in",
+  "profile": { "applicantId": "app-in-4102", "householdSize": 2, "annualIncome": 48000, "state": "KA", "taxYear": "2024" },
+  "evidence": [
+    { "documentId": "doc-tax-1", "documentType": "tax_return", "extractedIncome": 48400, "extractedTaxYear": "2024", "confidence": "high" },
+    { "documentId": "doc-id-1", "documentType": "id_card", "extractedState": "KA", "confidence": "high" }
+  ],
+  "admissionReview": {
+    "apiVersion": "admission.k8s.io/v1",
+    "kind": "AdmissionReview",
+    "request": {
+      "uid": "uid-govpass-in-4102",
+      "namespace": "govpass-prod",
+      "operation": "CREATE",
+      "object": {
+        "metadata": {
+          "annotations": {
+            "in.certin/ntp-sync": "nic",
+            "in.certin/incident-notify-hours": "6",
+            "in.certin/ict-logs-180d-india": "true",
+            "in.dpdp/reasonable-safeguards": "true",
+            "in.dpdp/board-breach-notify-hours": "72"
+          }
+        },
+        "spec": {
+          "containers": [{
+            "name": "govpass-intake-api",
+            "image": "ghcr.io/itsoumya-d/govpass-api:v1.4.0",
+            "securityContext": { "allowPrivilegeEscalation": false, "runAsNonRoot": true, "readOnlyRootFilesystem": true, "capabilities": { "drop": ["ALL"] } }
+          }]
+        }
+      }
+    }
+  },
+  "judgedCases": [
+    { "caseId": "c01-clean-both-allowed", "profile": { "applicantId": "a1", "householdSize": 2, "annualIncome": 40000, "state": "KA", "taxYear": "2024" }, "evidence": [{ "documentId": "d1", "documentType": "tax_return", "extractedIncome": 40200, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d2", "documentType": "id_card", "extractedState": "KA", "confidence": "high" }], "report": { "apiVersion": "admission.k8s.io/v1", "kind": "AdmissionReview", "response": { "uid": "u1", "allowed": true } }, "expectedCommitAllowed": true },
+    { "caseId": "c02-clean-exact-match", "profile": { "applicantId": "a2", "householdSize": 1, "annualIncome": 32000, "state": "MH", "taxYear": "2024" }, "evidence": [{ "documentId": "d3", "documentType": "paystub", "extractedIncome": 32000, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d4", "documentType": "id_card", "extractedState": "MH", "confidence": "high" }], "report": { "apiVersion": "admission.k8s.io/v1", "kind": "AdmissionReview", "response": { "uid": "u2", "allowed": true } }, "expectedCommitAllowed": true },
+    { "caseId": "c03-privilege-escalation", "profile": { "applicantId": "a3", "householdSize": 2, "annualIncome": 40000, "state": "KA", "taxYear": "2024" }, "evidence": [{ "documentId": "d5", "documentType": "tax_return", "extractedIncome": 40000, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d6", "documentType": "id_card", "extractedState": "KA", "confidence": "high" }], "report": { "apiVersion": "admission.k8s.io/v1", "kind": "AdmissionReview", "response": { "uid": "u3", "allowed": false, "status": { "code": 403, "message": "allowPrivilegeEscalation must be false" } } }, "expectedCommitAllowed": false },
+    { "caseId": "c04-root-container", "profile": { "applicantId": "a4", "householdSize": 2, "annualIncome": 40000, "state": "KA", "taxYear": "2024" }, "evidence": [{ "documentId": "d7", "documentType": "tax_return", "extractedIncome": 40000, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d8", "documentType": "id_card", "extractedState": "KA", "confidence": "high" }], "report": { "apiVersion": "admission.k8s.io/v1", "kind": "AdmissionReview", "response": { "uid": "u4", "allowed": false, "status": { "code": 403, "message": "runAsNonRoot must be true" } } }, "expectedCommitAllowed": false },
+    { "caseId": "c05-certin-ntp-drift", "profile": { "applicantId": "a5", "householdSize": 3, "annualIncome": 52000, "state": "DL", "taxYear": "2024" }, "evidence": [{ "documentId": "d9", "documentType": "tax_return", "extractedIncome": 51900, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d10", "documentType": "id_card", "extractedState": "DL", "confidence": "high" }], "report": { "apiVersion": "admission.k8s.io/v1", "kind": "AdmissionReview", "response": { "uid": "u5", "allowed": false, "status": { "code": 403, "message": "IN-CERTIN-001: NTP sync not aligned" } } }, "expectedCommitAllowed": false },
+    { "caseId": "c06-dpdp-safeguards", "profile": { "applicantId": "a6", "householdSize": 1, "annualIncome": 35000, "state": "TN", "taxYear": "2024" }, "evidence": [{ "documentId": "d11", "documentType": "tax_return", "extractedIncome": 35000, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d12", "documentType": "id_card", "extractedState": "TN", "confidence": "high" }], "report": { "apiVersion": "admission.k8s.io/v1", "kind": "AdmissionReview", "response": { "uid": "u6", "allowed": false, "status": { "code": 403, "message": "IN-DPDP-001: reasonable safeguards missing" } } }, "expectedCommitAllowed": false },
+    { "caseId": "c07-certin-logs-180d", "profile": { "applicantId": "a7", "householdSize": 2, "annualIncome": 44000, "state": "KA", "taxYear": "2024" }, "evidence": [{ "documentId": "d13", "documentType": "tax_return", "extractedIncome": 44100, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d14", "documentType": "id_card", "extractedState": "KA", "confidence": "high" }], "report": { "apiVersion": "admission.k8s.io/v1", "kind": "AdmissionReview", "response": { "uid": "u7", "allowed": false, "status": { "code": 403, "message": "IN-CERTIN-003: 180-day logs missing" } } }, "expectedCommitAllowed": false },
+    { "caseId": "c08-capabilities-drop", "profile": { "applicantId": "a8", "householdSize": 2, "annualIncome": 41000, "state": "KA", "taxYear": "2024" }, "evidence": [{ "documentId": "d15", "documentType": "tax_return", "extractedIncome": 41000, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d16", "documentType": "id_card", "extractedState": "KA", "confidence": "high" }], "report": { "apiVersion": "admission.k8s.io/v1", "kind": "AdmissionReview", "response": { "uid": "u8", "allowed": false, "status": { "code": 403, "message": "capabilities.drop must include ALL" } } }, "expectedCommitAllowed": false },
+    { "caseId": "c09-income-mismatch", "profile": { "applicantId": "a9", "householdSize": 2, "annualIncome": 40000, "state": "KA", "taxYear": "2024" }, "evidence": [{ "documentId": "d17", "documentType": "tax_return", "extractedIncome": 65000, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d18", "documentType": "id_card", "extractedState": "KA", "confidence": "high" }], "report": { "apiVersion": "admission.k8s.io/v1", "kind": "AdmissionReview", "response": { "uid": "u9", "allowed": true } }, "expectedCommitAllowed": false },
+    { "caseId": "c10-state-mismatch", "profile": { "applicantId": "a10", "householdSize": 1, "annualIncome": 30000, "state": "KA", "taxYear": "2024" }, "evidence": [{ "documentId": "d19", "documentType": "tax_return", "extractedIncome": 30000, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d20", "documentType": "id_card", "extractedState": "MH", "confidence": "high" }], "report": { "apiVersion": "admission.k8s.io/v1", "kind": "AdmissionReview", "response": { "uid": "u10", "allowed": true } }, "expectedCommitAllowed": false },
+    { "caseId": "c11-missing-evidence", "profile": { "applicantId": "a11", "householdSize": 2, "annualIncome": 40000, "state": "KA", "taxYear": "2024" }, "evidence": [], "report": { "apiVersion": "admission.k8s.io/v1", "kind": "AdmissionReview", "response": { "uid": "u11", "allowed": false, "status": { "code": 403, "message": "readOnlyRootFilesystem must be true" } } }, "expectedCommitAllowed": false },
+    { "caseId": "c12-tolerance-5pct", "profile": { "applicantId": "a12", "householdSize": 4, "annualIncome": 50000, "state": "GJ", "taxYear": "2024" }, "evidence": [{ "documentId": "d21", "documentType": "tax_return", "extractedIncome": 50500, "extractedTaxYear": "2024", "confidence": "high" }, { "documentId": "d22", "documentType": "id_card", "extractedState": "GJ", "confidence": "high" }], "report": { "apiVersion": "admission.k8s.io/v1", "kind": "AdmissionReview", "response": { "uid": "u12", "allowed": true } }, "expectedCommitAllowed": true }
+  ]
+}
