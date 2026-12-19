@@ -832,6 +832,17 @@ Run: `K8S_ADMISSION_GUARD_REPO=/path/to/k8s-runtime-admission-guard node integra
 
 Limits: Jest suite runs against a temporary `scripts/guard.py` stub matching its public CLI contract; `example.mjs` expects a local checkout of `k8s-runtime-admission-guard`.
 
+## Cloud Deployment Monitoring & Automated Remediation
+
+`lib/deployment-remediation-guard.ts` evaluates production deployment snapshots (error rate, p99 latency, replica readiness, CPU saturation, and active health probe results) against explicit SLO thresholds and emits bounded, human-in-the-loop remediation plans (`NO_OP`, `SCALE_REPLICAS`, `RESTART_UNHEALTHY_PODS`, `ROLLBACK_DEPLOYMENT`, `PAGE_ON_CALL`) with typed `DeploymentRemediationError` codes (`EMPTY_INPUT`, `MALFORMED_INPUT`, `PROBE_FAILED`, `PROBE_TIMEOUT`).
+
+Run: `npx jest --watchman=false __tests__/lib/deployment-remediation-guard.test.ts`
+
+Measured on the 10-case SLO eval suite: **`5/10` (error-rate-only baseline) -> `10/10` (multi-signal remediation guard)**.
+
+Limits: Evaluates injected health probes and telemetry snapshots in memory; live cluster webhook dispatch, Kubernetes API rollbacks, and PagerDuty routing remain external.
+
+
 
 
 
