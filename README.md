@@ -842,6 +842,16 @@ Measured on the 10-case SLO eval suite: **`5/10` (error-rate-only baseline) -> `
 
 Limits: Evaluates injected health probes and telemetry snapshots in memory; live cluster webhook dispatch, Kubernetes API rollbacks, and PagerDuty routing remain external.
 
+## Transactional State-Transition & Data Integrity Guard
+
+`applyTransactionalTransition` (`lib/transactional-workflow-guard.ts`) enforces allowed domain transitions (`DRAFT -> SUBMITTED -> VERIFIED -> SETTLED | RECONCILE_HOLD`), monotonic optimistic-locking versions, SHA-256 idempotency conflict detection, integer minor-unit `debits === credits` accounting invariants, and credential-redacted persistence isolation (`WorkflowIntegrityError`).
+
+```bash
+npx jest --watchman=false __tests__/lib/transactional-workflow-guard.test.ts
+```
+
+Measured on the 12-case transition integrity suite (`evaluateWorkflowIntegritySuite`): naive state check **`5 / 12` (`0.4167`)** -> `applyTransactionalTransition` **`12 / 12` (`1.0000`, `6/6` Jest tests passing)**. Limits: enforces transition, version, balance, and idempotency contracts against caller-supplied `Map` stores and injected async `persistHook` functions rather than managing multi-node distributed database locks directly.
+
 
 
 
