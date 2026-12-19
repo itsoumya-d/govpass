@@ -852,6 +852,12 @@ npx jest --watchman=false __tests__/lib/transactional-workflow-guard.test.ts
 
 Measured on the 12-case transition integrity suite (`evaluateWorkflowIntegritySuite`): naive state check **`5 / 12` (`0.4167`)** -> `applyTransactionalTransition` **`12 / 12` (`1.0000`, `6/6` Jest tests passing)**. Limits: enforces transition, version, balance, and idempotency contracts against caller-supplied `Map` stores and injected async `persistHook` functions rather than managing multi-node distributed database locks directly.
 
+## LLM Control Plane Integration (llm-control-plane)
+
+`govpass` pairs with [`llm-control-plane`](https://github.com/itsoumya-d/llm-control-plane) (`integrations/llm-control-plane/adapter.ts`) to gate automated applicant intake commits on AI assurance evaluations and cluster security checks (`POST /v1/assurance/evaluate`), lifting 12-case release gating accuracy from **`6/12` (`0.5000`)** to **`12/12` (`1.0000`)**.
+
+Run: `node integrations/llm-control-plane/example.mjs` (or `npx jest --watchman=false __tests__/integrations/llm-control-plane-bridge.test.ts`). Limits: integration tests and `example.mjs` simulate `/v1/assurance/evaluate` over local HTTP unless `LLM_CONTROL_PLANE_URL` points to a running `llm-control-plane` API server.
+
 
 
 

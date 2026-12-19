@@ -1,0 +1,155 @@
+{
+  "profile": {
+    "applicantId": "app-8821",
+    "householdSize": 2,
+    "annualIncome": 84000,
+    "state": "CA",
+    "taxYear": "2024"
+  },
+  "evidence": [
+    { "documentId": "doc-tax-1", "documentType": "tax_return", "extractedIncome": 84000, "extractedTaxYear": "2024", "confidence": "high" },
+    { "documentId": "doc-id-1", "documentType": "id_card", "extractedState": "CA", "confidence": "high" }
+  ],
+  "assuranceRequest": {
+    "evaluation_id": "eval-intake-8821",
+    "model_id": "intake-extractor-v2",
+    "suites": [
+      {
+        "suite_id": "extraction-accuracy",
+        "domain": "llm",
+        "pass_rate": 0.94,
+        "robustness_score": 0.89,
+        "p95_latency_ms": 210.0
+      }
+    ],
+    "orchestration": {
+      "namespace": "govpass-prod",
+      "replicas": 3,
+      "memory_mb": 1024,
+      "run_as_non_root": true,
+      "isolate_egress": true
+    }
+  },
+  "judgedCases": [
+    {
+      "caseId": "case-01-both-pass",
+      "profile": { "applicantId": "a1", "householdSize": 2, "annualIncome": 60000, "state": "TX", "taxYear": "2024" },
+      "evidence": [
+        { "documentId": "d1", "documentType": "tax_return", "extractedIncome": 60000, "extractedTaxYear": "2024", "confidence": "high" },
+        { "documentId": "d2", "documentType": "id_card", "extractedState": "TX", "confidence": "high" }
+      ],
+      "report": { "evaluation_id": "e1", "model_id": "m1", "approved": true, "aggregate_pass_rate": 0.95, "min_robustness": 0.9, "max_p95_latency_ms": 190, "failed_checks": [] },
+      "expectedCommitAllowed": true
+    },
+    {
+      "caseId": "case-02-ok-intake-unsecure-root",
+      "profile": { "applicantId": "a2", "householdSize": 2, "annualIncome": 62000, "state": "CA", "taxYear": "2024" },
+      "evidence": [
+        { "documentId": "d3", "documentType": "tax_return", "extractedIncome": 62000, "extractedTaxYear": "2024", "confidence": "high" },
+        { "documentId": "d4", "documentType": "id_card", "extractedState": "CA", "confidence": "high" }
+      ],
+      "report": { "evaluation_id": "e2", "model_id": "m1", "approved": false, "aggregate_pass_rate": 0.93, "min_robustness": 0.88, "max_p95_latency_ms": 220, "failed_checks": ["run_as_non_root_required"] },
+      "expectedCommitAllowed": false
+    },
+    {
+      "caseId": "case-03-ok-intake-low-robustness",
+      "profile": { "applicantId": "a3", "householdSize": 1, "annualIncome": 70000, "state": "NY", "taxYear": "2024" },
+      "evidence": [
+        { "documentId": "d5", "documentType": "tax_return", "extractedIncome": 70000, "extractedTaxYear": "2024", "confidence": "high" },
+        { "documentId": "d6", "documentType": "id_card", "extractedState": "NY", "confidence": "high" }
+      ],
+      "report": { "evaluation_id": "e3", "model_id": "m1", "approved": false, "aggregate_pass_rate": 0.94, "min_robustness": 0.55, "max_p95_latency_ms": 200, "failed_checks": ["robustness<0.8"] },
+      "expectedCommitAllowed": false
+    },
+    {
+      "caseId": "case-04-ok-intake-high-latency",
+      "profile": { "applicantId": "a4", "householdSize": 3, "annualIncome": 85000, "state": "WA", "taxYear": "2024" },
+      "evidence": [
+        { "documentId": "d7", "documentType": "tax_return", "extractedIncome": 85000, "extractedTaxYear": "2024", "confidence": "high" },
+        { "documentId": "d8", "documentType": "id_card", "extractedState": "WA", "confidence": "high" }
+      ],
+      "report": { "evaluation_id": "e4", "model_id": "m1", "approved": false, "aggregate_pass_rate": 0.92, "min_robustness": 0.87, "max_p95_latency_ms": 910, "failed_checks": ["p95_latency_ms>450.0"] },
+      "expectedCommitAllowed": false
+    },
+    {
+      "caseId": "case-05-income-mismatch",
+      "profile": { "applicantId": "a5", "householdSize": 2, "annualIncome": 90000, "state": "FL", "taxYear": "2024" },
+      "evidence": [
+        { "documentId": "d9", "documentType": "tax_return", "extractedIncome": 55000, "extractedTaxYear": "2024", "confidence": "high" },
+        { "documentId": "d10", "documentType": "id_card", "extractedState": "FL", "confidence": "high" }
+      ],
+      "report": { "evaluation_id": "e5", "model_id": "m1", "approved": true, "aggregate_pass_rate": 0.95, "min_robustness": 0.9, "max_p95_latency_ms": 180, "failed_checks": [] },
+      "expectedCommitAllowed": false
+    },
+    {
+      "caseId": "case-06-state-mismatch",
+      "profile": { "applicantId": "a6", "householdSize": 1, "annualIncome": 64000, "state": "IL", "taxYear": "2024" },
+      "evidence": [
+        { "documentId": "d11", "documentType": "tax_return", "extractedIncome": 64000, "extractedTaxYear": "2024", "confidence": "high" },
+        { "documentId": "d12", "documentType": "id_card", "extractedState": "OH", "confidence": "high" }
+      ],
+      "report": { "evaluation_id": "e6", "model_id": "m1", "approved": true, "aggregate_pass_rate": 0.95, "min_robustness": 0.9, "max_p95_latency_ms": 180, "failed_checks": [] },
+      "expectedCommitAllowed": false
+    },
+    {
+      "caseId": "case-07-ok-intake-replicas-low",
+      "profile": { "applicantId": "a7", "householdSize": 2, "annualIncome": 50000, "state": "CO", "taxYear": "2024" },
+      "evidence": [
+        { "documentId": "d13", "documentType": "tax_return", "extractedIncome": 50000, "extractedTaxYear": "2024", "confidence": "high" },
+        { "documentId": "d14", "documentType": "id_card", "extractedState": "CO", "confidence": "high" }
+      ],
+      "report": { "evaluation_id": "e7", "model_id": "m1", "approved": false, "aggregate_pass_rate": 0.92, "min_robustness": 0.89, "max_p95_latency_ms": 200, "failed_checks": ["replicas<2"] },
+      "expectedCommitAllowed": false
+    },
+    {
+      "caseId": "case-08-both-pass-margin",
+      "profile": { "applicantId": "a8", "householdSize": 2, "annualIncome": 100000, "state": "MA", "taxYear": "2024" },
+      "evidence": [
+        { "documentId": "d15", "documentType": "tax_return", "extractedIncome": 100500, "extractedTaxYear": "2024", "confidence": "high" },
+        { "documentId": "d16", "documentType": "id_card", "extractedState": "MA", "confidence": "high" }
+      ],
+      "report": { "evaluation_id": "e8", "model_id": "m1", "approved": true, "aggregate_pass_rate": 0.88, "min_robustness": 0.84, "max_p95_latency_ms": 310, "failed_checks": [] },
+      "expectedCommitAllowed": true
+    },
+    {
+      "caseId": "case-09-ok-intake-egress-open",
+      "profile": { "applicantId": "a9", "householdSize": 1, "annualIncome": 72000, "state": "VA", "taxYear": "2024" },
+      "evidence": [
+        { "documentId": "d17", "documentType": "tax_return", "extractedIncome": 72000, "extractedTaxYear": "2024", "confidence": "high" },
+        { "documentId": "d18", "documentType": "id_card", "extractedState": "VA", "confidence": "high" }
+      ],
+      "report": { "evaluation_id": "e9", "model_id": "m1", "approved": false, "aggregate_pass_rate": 0.91, "min_robustness": 0.85, "max_p95_latency_ms": 250, "failed_checks": ["egress_isolation_required"] },
+      "expectedCommitAllowed": false
+    },
+    {
+      "caseId": "case-10-both-pass-upper",
+      "profile": { "applicantId": "a10", "householdSize": 4, "annualIncome": 120000, "state": "NJ", "taxYear": "2024" },
+      "evidence": [
+        { "documentId": "d19", "documentType": "tax_return", "extractedIncome": 120000, "extractedTaxYear": "2024", "confidence": "high" },
+        { "documentId": "d20", "documentType": "id_card", "extractedState": "NJ", "confidence": "high" }
+      ],
+      "report": { "evaluation_id": "e10", "model_id": "m1", "approved": true, "aggregate_pass_rate": 0.97, "min_robustness": 0.92, "max_p95_latency_ms": 140, "failed_checks": [] },
+      "expectedCommitAllowed": true
+    },
+    {
+      "caseId": "case-11-ok-intake-low-pass-rate",
+      "profile": { "applicantId": "a11", "householdSize": 1, "annualIncome": 54000, "state": "OR", "taxYear": "2024" },
+      "evidence": [
+        { "documentId": "d21", "documentType": "tax_return", "extractedIncome": 54000, "extractedTaxYear": "2024", "confidence": "high" },
+        { "documentId": "d22", "documentType": "id_card", "extractedState": "OR", "confidence": "high" }
+      ],
+      "report": { "evaluation_id": "e11", "model_id": "m1", "approved": false, "aggregate_pass_rate": 0.71, "min_robustness": 0.88, "max_p95_latency_ms": 210, "failed_checks": ["pass_rate<0.85"] },
+      "expectedCommitAllowed": false
+    },
+    {
+      "caseId": "case-12-stale-tax-year-mismatch",
+      "profile": { "applicantId": "a12", "householdSize": 2, "annualIncome": 78000, "state": "AZ", "taxYear": "2024" },
+      "evidence": [
+        { "documentId": "d23", "documentType": "tax_return", "extractedIncome": 42000, "extractedTaxYear": "2021", "confidence": "high" },
+        { "documentId": "d24", "documentType": "id_card", "extractedState": "AZ", "confidence": "high" }
+      ],
+      "report": { "evaluation_id": "e12", "model_id": "m1", "approved": true, "aggregate_pass_rate": 0.93, "min_robustness": 0.9, "max_p95_latency_ms": 190, "failed_checks": [] },
+      "expectedCommitAllowed": false
+    }
+  ]
+}
