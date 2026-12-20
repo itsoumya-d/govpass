@@ -1,0 +1,44 @@
+{
+  "policy": {
+    "minAvgConfidence": 0.85,
+    "maxOcclusionRatio": 0.2
+  },
+  "zones": [
+    {
+      "zone_id": "dock-a",
+      "from": "2026-12-20T08:00:00Z",
+      "to": "2026-12-20T09:00:00Z",
+      "total": 142,
+      "events": 142,
+      "avg_confidence": 0.94,
+      "occluded_events": 4
+    },
+    {
+      "zone_id": "pack-line-2",
+      "from": "2026-12-20T08:00:00Z",
+      "to": "2026-12-20T09:00:00Z",
+      "total": 98,
+      "events": 100,
+      "avg_confidence": 0.89,
+      "occluded_events": 12
+    },
+    {
+      "zone_id": "cold-store-1",
+      "from": "2026-12-20T08:00:00Z",
+      "to": "2026-12-20T09:00:00Z",
+      "total": 64,
+      "events": 64,
+      "avg_confidence": 0.71,
+      "occluded_events": 5
+    },
+    {
+      "zone_id": "gate-west",
+      "from": "2026-12-20T08:00:00Z",
+      "to": "2026-12-20T09:00:00Z",
+      "total": 40,
+      "events": 40,
+      "avg_confidence": 0.91,
+      "occluded_events": 14
+    }
+  ]
+}

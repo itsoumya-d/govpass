@@ -878,6 +878,11 @@ npx jest --watchman=false __tests__/lib/wcag-ui-audit.test.ts
 
 Measured across the 12-case fixture (`7 / 7` tests passing): naive label-only check **`6 / 12`** -> `auditWcagComponentTree` **`12 / 12`**. Limits: validates declarative component snapshots offline without rendering live browser CSS cascades, pseudo-elements, or screen-reader focus traps.
 
+## Cross-Repo Real-Time Zone Gate (`factory-monitor`)
+
+`integrations/factory-monitor/adapter.ts` consumes [`factory-monitor`](https://github.com/itsoumya-d/factory-monitor)'s public `GET /api/v1/zones/{zone_id}/counts` JSON contract (`AggregatedCounts`) and gates zone snapshots on confidence, occlusion ratio, and non-negative net totals with exact `zonesIn = approved + flagged` conservation (`4 = 2 + 2` on the fixture).
+Run end to end from a clean clone (`0` automated bridge before -> `1` command after): `node integrations/factory-monitor/example.mjs`.
+
 
 
 
