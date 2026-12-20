@@ -868,6 +868,17 @@ npx jest --watchman=false __tests__/lib/offline-sync-queue.test.ts
 
 Measured via Jest (`7 / 7` tests passing): naive overwrite loses stale/duplicate/oversized/dead-lettered guards (`0` enforced) -> `reconcileOfflineSyncBatch` enforces all 5 guards with an order-independent 16-hex-char digest and exact `totalIn = applied + deduplicated + quarantined + deadLettered + oversized` conservation. Limits: in-memory state copy and injected async `transport` callback only; does not persist to SQLite or open live sockets.
 
+## WCAG 2.1 AA UI Component Audit (`lib/wcag-ui-audit.ts`)
+
+`auditWcagComponentTree(nodes)` and `contrastRatio(fgHex, bgHex)` validate normalized UI component snapshots against W3C WCAG 2.1 AA checks: accessible names on interactive controls, color contrast (`4.5:1` normal text, `3.0:1` large/bold text), `44x44px` minimum touch targets, non-decorative image alt text, and heading hierarchy order.
+
+```bash
+npx jest --watchman=false __tests__/lib/wcag-ui-audit.test.ts
+```
+
+Measured across the 12-case fixture (`7 / 7` tests passing): naive label-only check **`6 / 12`** -> `auditWcagComponentTree` **`12 / 12`**. Limits: validates declarative component snapshots offline without rendering live browser CSS cascades, pseudo-elements, or screen-reader focus traps.
+
+
 
 
 
