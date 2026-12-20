@@ -858,6 +858,16 @@ Measured on the 12-case transition integrity suite (`evaluateWorkflowIntegritySu
 
 Run: `node integrations/llm-control-plane/example.mjs` (or `npx jest --watchman=false __tests__/integrations/llm-control-plane-bridge.test.ts`). Limits: integration tests and `example.mjs` simulate `/v1/assurance/evaluate` over local HTTP unless `LLM_CONTROL_PLANE_URL` points to a running `llm-control-plane` API server.
 
+## Offline/Online Mobile Sync Queue (`lib/offline-sync-queue.ts`)
+
+`reconcileOfflineSyncBatch(mutations, serverState, config, transport?)` reconciles queued iOS/Android field mutations with idempotency deduplication, optimistic version checks, payload-byte limits, bounded retry dead-lettering, frame-budget breach tracking (`> 16 ms`), and deterministic conflict policies (`quarantine_manual`, `server_wins`, `client_wins`).
+
+```bash
+npx jest --watchman=false __tests__/lib/offline-sync-queue.test.ts
+```
+
+Measured via Jest (`7 / 7` tests passing): naive overwrite loses stale/duplicate/oversized/dead-lettered guards (`0` enforced) -> `reconcileOfflineSyncBatch` enforces all 5 guards with an order-independent 16-hex-char digest and exact `totalIn = applied + deduplicated + quarantined + deadLettered + oversized` conservation. Limits: in-memory state copy and injected async `transport` callback only; does not persist to SQLite or open live sockets.
+
 
 
 
