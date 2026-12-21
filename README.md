@@ -926,6 +926,11 @@ npx jest --watchman=false __tests__/lib/cutover-integration-engine.test.ts
 
 Measured via Jest (`6 / 6` tests passing) and a 1,000-record cutover batch on this host: naive unguarded rollover **`0 / 5`** failure guards enforced -> `evaluatePhasedCutover` **`5 / 5`** guards enforced (`10.283 ms` for 1,000 records, `10` bps mismatch). Limits: evaluates in-memory batch snapshots using an injected client callback; persistent distributed saga state and live HTTP retries belong to external transport workers.
 
+## Cross-Repo Identity Conformance Gate (`gcp-workspace-identity-governor`)
+
+`integrations/gcp-workspace-identity-governor/adapter.ts` validates [`gcp-workspace-identity-governor`](https://github.com/itsoumya-d/gcp-workspace-identity-governor)'s public `python3 -m governor.targets <cases.json>` JSON output (`checks_total`, `checks_passed`, `results[]`) and blocks agent/UI rollouts on partial conformance, missing cloud targets, unresolved drift, or un-downgraded privileged production roles (`6/12` baseline -> `12/12` in `0.933 ms` offline; `12/12` live CLI in `153.767 ms`).
+Run end to end: `node integrations/gcp-workspace-identity-governor/example.mjs` (or with `--governor-dir ../gcp-workspace-identity-governor`).
+
 
 
 
