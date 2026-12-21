@@ -6,6 +6,39 @@ GovPass automates eligibility verification for assistance programs and provides 
 
 ---
 
+## Structured LLM Workflow Runner
+
+`lib/structured-llm-workflow.ts` runs typed, schema-validated LLM extraction and risk-triage workflows (`runStructuredWorkflow`, `validateStructuredPayload`) with bounded retry/repair feedback and deterministic escalation to human review (`AUTO_ROUTE`, `NEEDS_REVIEW`, `REJECTED`).
+
+- **Fixed 12-case eval (`npm test -- __tests__/lib/structured-llm-workflow.test.ts`)**: naive `JSON.parse` matched **4/12** expected routing decisions; `runStructuredWorkflow` matched **12/12**.
+
+```typescript
+import { runStructuredWorkflow } from '@/lib/structured-llm-workflow';
+
+const result = await runStructuredWorkflow(
+  {
+    workflowId: 'wf-101',
+    sourceText: 'Standard vendor renewal for $4,500.',
+    schema: {
+      name: 'case_intake',
+      allowExtraKeys: false,
+      fields: [
+        { name: 'summary', type: 'string', maxLength: 120 },
+        { name: 'priority', type: 'enum', values: ['low', 'medium', 'high'], highRiskValues: ['high'] },
+        { name: 'amountUsd', type: 'number', min: 0, max: 100000 },
+        { name: 'requiresApproval', type: 'boolean' },
+      ],
+    },
+    confidenceThreshold: 0.8,
+  },
+  myModelAdapter,
+);
+```
+
+**Limits**: Does not yet support nested object/array schemas, streaming token output, or live provider HTTP clients (adapters are injected for deterministic testing).
+
+---
+
 ## Intake Reconciliation Pipeline
 
 The `Intake Reconciliation Pipeline` (`lib/intake-reconciliation.ts`) provides automated discrepancy detection, tolerance-based income reconciliation, and structured remediation plans for forward-deployed enterprise and government client integrations.
