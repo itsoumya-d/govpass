@@ -883,6 +883,16 @@ Measured across the 12-case fixture (`7 / 7` tests passing): naive label-only ch
 `integrations/factory-monitor/adapter.ts` consumes [`factory-monitor`](https://github.com/itsoumya-d/factory-monitor)'s public `GET /api/v1/zones/{zone_id}/counts` JSON contract (`AggregatedCounts`) and gates zone snapshots on confidence, occlusion ratio, and non-negative net totals with exact `zonesIn = approved + flagged` conservation (`4 = 2 + 2` on the fixture).
 Run end to end from a clean clone (`0` automated bridge before -> `1` command after): `node integrations/factory-monitor/example.mjs`.
 
+## Phased Cutover & Upstream Integration Reconciliation Engine (`lib/cutover-integration-engine.ts`)
+
+Evaluates phased legacy-to-target system cutover batches using integer basis-point caps (`canaryWeightBps`, `maxMismatchBps`), an injected partner-agency adapter (`UpstreamAgencyClient`) guarded by a consecutive-failure circuit breaker with error secret redaction, exact conservation (`totalRecords === matchedCount + mismatchedCount + fallbackCount`), and an order-independent 16-hex-char `auditDigest`.
+
+```bash
+npx jest --watchman=false __tests__/lib/cutover-integration-engine.test.ts
+```
+
+Measured via Jest (`6 / 6` tests passing) and a 1,000-record cutover batch on this host: naive unguarded rollover **`0 / 5`** failure guards enforced -> `evaluatePhasedCutover` **`5 / 5`** guards enforced (`10.283 ms` for 1,000 records, `10` bps mismatch). Limits: evaluates in-memory batch snapshots using an injected client callback; persistent distributed saga state and live HTTP retries belong to external transport workers.
+
 
 
 
