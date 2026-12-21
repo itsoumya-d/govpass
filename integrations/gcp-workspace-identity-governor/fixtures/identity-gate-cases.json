@@ -1,0 +1,128 @@
+{
+  "policy": {
+    "requiredTargets": ["gcp", "aws"],
+    "privilegedProdRoles": ["roles/owner", "roles/editor", "AdministratorAccess"]
+  },
+  "cases": [
+    {
+      "expected": "approved",
+      "record": {
+        "caseId": "prod-viewer-ok",
+        "environment": "production",
+        "requestedRoles": ["roles/viewer", "ViewOnlyAccess"],
+        "decision": "APPROVED",
+        "summary": { "checks_total": 2, "checks_passed": 2, "results": [{ "target": "gcp", "case_id": "onboard-scoped-identity", "passed": true }, { "target": "aws", "case_id": "onboard-scoped-identity", "passed": true }] }
+      }
+    },
+    {
+      "expected": "approved",
+      "record": {
+        "caseId": "prod-admin-downgraded",
+        "environment": "production",
+        "requestedRoles": ["roles/owner", "AdministratorAccess"],
+        "decision": "DOWNGRADED",
+        "summary": { "checks_total": 2, "checks_passed": 2, "results": [{ "target": "gcp", "case_id": "prod-admin-downgraded-readonly", "passed": true }, { "target": "aws", "case_id": "prod-admin-downgraded-readonly", "passed": true }] }
+      }
+    },
+    {
+      "expected": "approved",
+      "record": {
+        "caseId": "staging-editor-ok",
+        "environment": "staging",
+        "requestedRoles": ["roles/editor"],
+        "decision": "APPROVED",
+        "summary": { "checks_total": 2, "checks_passed": 2, "results": [{ "target": "gcp", "case_id": "role-change-prunes-old-binding", "passed": true }, { "target": "aws", "case_id": "role-change-prunes-old-binding", "passed": true }] }
+      }
+    },
+    {
+      "expected": "approved",
+      "record": {
+        "caseId": "dev-admin-ok",
+        "environment": "development",
+        "requestedRoles": ["AdministratorAccess"],
+        "decision": "APPROVED",
+        "summary": { "checks_total": 2, "checks_passed": 2, "results": [{ "target": "gcp", "case_id": "offboard-revokes-active-bindings", "passed": true }, { "target": "aws", "case_id": "offboard-revokes-active-bindings", "passed": true }] }
+      }
+    },
+    {
+      "expected": "approved",
+      "record": {
+        "caseId": "boundary-multi-case-ok",
+        "environment": "production",
+        "requestedRoles": ["roles/viewer"],
+        "decision": "APPROVED",
+        "summary": { "checks_total": 4, "checks_passed": 4, "results": [{ "target": "gcp", "case_id": "c1", "passed": true }, { "target": "gcp", "case_id": "c2", "passed": true }, { "target": "aws", "case_id": "c1", "passed": true }, { "target": "aws", "case_id": "c2", "passed": true }] }
+      }
+    },
+    {
+      "expected": "blocked",
+      "record": {
+        "caseId": "partial-conformance-fail",
+        "environment": "production",
+        "requestedRoles": ["roles/viewer"],
+        "decision": "APPROVED",
+        "summary": { "checks_total": 2, "checks_passed": 1, "results": [{ "target": "gcp", "case_id": "c1", "passed": true }, { "target": "aws", "case_id": "c1", "passed": false }] }
+      }
+    },
+    {
+      "expected": "blocked",
+      "record": {
+        "caseId": "missing-aws-target",
+        "environment": "production",
+        "requestedRoles": ["roles/viewer"],
+        "decision": "APPROVED",
+        "summary": { "checks_total": 2, "checks_passed": 2, "results": [{ "target": "gcp", "case_id": "c1", "passed": true }, { "target": "gcp", "case_id": "c2", "passed": true }] }
+      }
+    },
+    {
+      "expected": "blocked",
+      "record": {
+        "caseId": "missing-gcp-target",
+        "environment": "production",
+        "requestedRoles": ["roles/viewer"],
+        "decision": "APPROVED",
+        "summary": { "checks_total": 1, "checks_passed": 1, "results": [{ "target": "aws", "case_id": "c1", "passed": true }] }
+      }
+    },
+    {
+      "expected": "blocked",
+      "record": {
+        "caseId": "prod-owner-undowngraded",
+        "environment": "production",
+        "requestedRoles": ["roles/owner"],
+        "decision": "APPROVED",
+        "summary": { "checks_total": 2, "checks_passed": 2, "results": [{ "target": "gcp", "case_id": "c1", "passed": true }, { "target": "aws", "case_id": "c1", "passed": true }] }
+      }
+    },
+    {
+      "expected": "blocked",
+      "record": {
+        "caseId": "drift-found-decision",
+        "environment": "production",
+        "requestedRoles": ["roles/viewer"],
+        "decision": "DRIFT_FOUND",
+        "summary": { "checks_total": 2, "checks_passed": 2, "results": [{ "target": "gcp", "case_id": "drift-detected-for-rogue-binding", "passed": true }, { "target": "aws", "case_id": "drift-detected-for-rogue-binding", "passed": true }] }
+      }
+    },
+    {
+      "expected": "blocked",
+      "record": {
+        "caseId": "governor-blocked-decision",
+        "environment": "staging",
+        "requestedRoles": ["roles/viewer"],
+        "decision": "BLOCKED",
+        "summary": { "checks_total": 2, "checks_passed": 2, "results": [{ "target": "gcp", "case_id": "c1", "passed": true }, { "target": "aws", "case_id": "c1", "passed": true }] }
+      }
+    },
+    {
+      "expected": "blocked",
+      "record": {
+        "caseId": "zero-total-checks",
+        "environment": "production",
+        "requestedRoles": ["roles/viewer"],
+        "decision": "APPROVED",
+        "summary": { "checks_total": 0, "checks_passed": 0, "results": [] }
+      }
+    }
+  ]
+}
