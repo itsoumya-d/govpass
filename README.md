@@ -931,6 +931,16 @@ Measured via Jest (`6 / 6` tests passing) and a 1,000-record cutover batch on th
 `integrations/gcp-workspace-identity-governor/adapter.ts` validates [`gcp-workspace-identity-governor`](https://github.com/itsoumya-d/gcp-workspace-identity-governor)'s public `python3 -m governor.targets <cases.json>` JSON output (`checks_total`, `checks_passed`, `results[]`) and blocks agent/UI rollouts on partial conformance, missing cloud targets, unresolved drift, or un-downgraded privileged production roles (`6/12` baseline -> `12/12` in `0.933 ms` offline; `12/12` live CLI in `153.767 ms`).
 Run end to end: `node integrations/gcp-workspace-identity-governor/example.mjs` (or with `--governor-dir ../gcp-workspace-identity-governor`).
 
+## Hybrid RAG Chunking, Semantic Search & Citation Card (`lib/rag-hybrid-retriever.ts`)
+
+`chunkDocument`, `retrieveGroundedChunks`, `evaluateHybridRetriever`, and `components/ConversationalCitationCard.tsx` provide sliding-window word chunking with overlap, metadata-filtered lexical + cosine-embedding hybrid retrieval, clickable React Native citation chips, and an inline retry CTA when embedding fails.
+
+```bash
+npx jest --watchman=false __tests__/lib/rag-hybrid-retriever.test.tsx
+```
+
+Measured across the 12-query judged benchmark (`evaluateHybridRetriever` at `topK = 1`): lexical-only baseline achieves **`0.8333` Recall@1 / `0.8333` MRR** (`10 / 12`) -> hybrid lexical + embedding retriever achieves **`1.0000` Recall@1 / `1.0000` MRR** (`12 / 12`, `6 / 6` tests passing). Limits: uses deterministic injected `EmbeddingProvider` callbacks in unit tests rather than querying live remote vector stores or hosted embedding APIs.
+
 
 
 
