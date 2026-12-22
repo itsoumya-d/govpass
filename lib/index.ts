@@ -18,3 +18,4 @@ export * from './streaming-compliance-aggregator';
 export * from './transactional-workflow-guard';
 export * from './cutover-integration-engine';
 export * from './structured-llm-workflow';
+export * from './ml-experiment-evaluator';

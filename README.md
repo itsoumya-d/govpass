@@ -941,6 +941,16 @@ npx jest --watchman=false __tests__/lib/rag-hybrid-retriever.test.tsx
 
 Measured across the 12-query judged benchmark (`evaluateHybridRetriever` at `topK = 1`): lexical-only baseline achieves **`0.8333` Recall@1 / `0.8333` MRR** (`10 / 12`) -> hybrid lexical + embedding retriever achieves **`1.0000` Recall@1 / `1.0000` MRR** (`12 / 12`, `6 / 6` tests passing). Limits: uses deterministic injected `EmbeddingProvider` callbacks in unit tests rather than querying live remote vector stores or hosted embedding APIs.
 
+## ML Experiment & Preprocessing Evaluator (`lib/ml-experiment-evaluator.ts`)
+
+`fitPreprocessor`, `transformRecords`, `scoreBinaryPredictions`, `evaluateModelExperiment`, `loadAndEvaluateExperiment`, and `runMlExperimentEvalSuite` provide leak-free train-only median imputation, numeric outlier clipping, categorical normalization, binary precision/recall/F1 evaluation, class-imbalance warnings, baseline promotion gating (`promote` / `hold` / `reject`), and typed error handling (`MlExperimentError`).
+
+```bash
+npx jest --watchman=false __tests__/lib/ml-experiment-evaluator.test.ts
+```
+
+Measured via the fixed 12-case eval suite (`runMlExperimentEvalSuite`): `0 / 12` baseline (no ML eval gate existed) -> `12 / 12` passing (`8 / 8` Jest tests). Limits: handles in-memory binary classification tables and precomputed probabilities; multi-class calibration and model training loops remain outside this module.
+
 
 
 
