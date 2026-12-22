@@ -951,6 +951,12 @@ npx jest --watchman=false __tests__/lib/ml-experiment-evaluator.test.ts
 
 Measured via the fixed 12-case eval suite (`runMlExperimentEvalSuite`): `0 / 12` baseline (no ML eval gate existed) -> `12 / 12` passing (`8 / 8` Jest tests). Limits: handles in-memory binary classification tables and precomputed probabilities; multi-class calibration and model training loops remain outside this module.
 
+## Cross-Repo Vault IPC Compliance Gate (`bitwarden-desktop-vault-ipc`)
+
+Together, `govpass` and [`bitwarden-desktop-vault-ipc`](https://github.com/itsoumya-d/bitwarden-desktop-vault-ipc) gate desktop vault IPC sessions on regional compliance policy (`evaluateVaultPolicy`), top-frame/origin/replay authorization (`DesktopIpcBroker`), and secret-key redaction (`redactForLog`) via `integrations/bitwarden-desktop-vault-ipc/adapter.ts`.
+Run: `node integrations/bitwarden-desktop-vault-ipc/example.mjs` (set `VAULT_IPC_REPO_PATH` to execute live `dist/index.js`).
+Measured on `integrations/bitwarden-desktop-vault-ipc/fixtures/vault-ipc-cases.json`: `0 / 6 -> 6 / 6` expected decisions matched (`2` approved, `4` blocked, `6 / 6` Jest tests passing).
+
 
 
 
