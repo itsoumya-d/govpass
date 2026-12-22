@@ -1,0 +1,118 @@
+{
+  "cases": [
+    {
+      "caseId": "base-compliant-unlock",
+      "country": "base",
+      "expectedStatus": "approved",
+      "policyConfig": {
+        "iterations": 600000,
+        "algorithm": "PBKDF2-SHA256",
+        "allowedChannels": ["vault:unlock", "vault:list", "vault:lock"],
+        "requireFrameZero": true,
+        "redactSensitiveLogs": true
+      },
+      "ipcRequest": {
+        "id": "req-001",
+        "channel": "vault:unlock",
+        "sender": { "frameId": 0, "url": "app://bitwarden" },
+        "payload": { "scope": "session" }
+      },
+      "responseJson": "{\"status\":\"ok\",\"token\":\"tok-secret-value-1\"}"
+    },
+    {
+      "caseId": "ca-compliant-list",
+      "country": "ca",
+      "expectedStatus": "approved",
+      "policyConfig": {
+        "iterations": 600000,
+        "algorithm": "PBKDF2-SHA256",
+        "allowedChannels": ["vault:list", "vault:lock"],
+        "requireFrameZero": true,
+        "redactSensitiveLogs": true
+      },
+      "ipcRequest": {
+        "id": "req-002",
+        "channel": "vault:list",
+        "sender": { "frameId": 0, "url": "https://vault.bitwarden.com" },
+        "payload": { "folder": "work" }
+      },
+      "responseJson": "{\"status\":\"ok\",\"masterKey\":\"mk-secret-value-2\"}"
+    },
+    {
+      "caseId": "weak-kdf-blocked",
+      "country": "ca",
+      "expectedStatus": "blocked",
+      "policyConfig": {
+        "iterations": 50000,
+        "algorithm": "PBKDF2-SHA256",
+        "allowedChannels": ["vault:unlock"],
+        "requireFrameZero": true,
+        "redactSensitiveLogs": true
+      },
+      "ipcRequest": {
+        "id": "req-003",
+        "channel": "vault:unlock",
+        "sender": { "frameId": 0, "url": "app://bitwarden" },
+        "payload": { "scope": "session" }
+      },
+      "responseJson": "{\"status\":\"ok\",\"password\":\"pw-secret-value-3\"}"
+    },
+    {
+      "caseId": "non-zero-frame-blocked",
+      "country": "us",
+      "expectedStatus": "blocked",
+      "policyConfig": {
+        "iterations": 600000,
+        "algorithm": "PBKDF2-SHA256",
+        "allowedChannels": ["vault:list"],
+        "requireFrameZero": true,
+        "redactSensitiveLogs": true
+      },
+      "ipcRequest": {
+        "id": "req-004",
+        "channel": "vault:list",
+        "sender": { "frameId": 1, "url": "app://bitwarden" },
+        "payload": {}
+      },
+      "responseJson": "{\"status\":\"denied\",\"secret\":\"sec-value-4\"}"
+    },
+    {
+      "caseId": "replayed-nonce-blocked",
+      "country": "nz",
+      "expectedStatus": "blocked",
+      "policyConfig": {
+        "iterations": 600000,
+        "algorithm": "PBKDF2-SHA256",
+        "allowedChannels": ["vault:list"],
+        "requireFrameZero": true,
+        "redactSensitiveLogs": true
+      },
+      "ipcRequest": {
+        "id": "req-001",
+        "channel": "vault:list",
+        "sender": { "frameId": 0, "url": "app://bitwarden" },
+        "payload": {}
+      },
+      "responseJson": "{\"status\":\"denied\",\"apiKey\":\"ak-secret-value-5\"}"
+    },
+    {
+      "caseId": "missing-redaction-disallowed-channel",
+      "country": "us",
+      "expectedStatus": "blocked",
+      "policyConfig": {
+        "iterations": 600000,
+        "algorithm": "PBKDF2-SHA256",
+        "allowedChannels": ["vault:list"],
+        "requireFrameZero": true,
+        "redactSensitiveLogs": false
+      },
+      "ipcRequest": {
+        "id": "req-006",
+        "channel": "shell:exec",
+        "sender": { "frameId": 0, "url": "app://bitwarden" },
+        "payload": { "cmd": "id" }
+      },
+      "responseJson": "{\"status\":\"denied\",\"privateKey\":\"pk-secret-value-6\"}"
+    }
+  ]
+}
