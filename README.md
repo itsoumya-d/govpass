@@ -975,6 +975,16 @@ Together, `govpass` and [`bitwarden-desktop-vault-ipc`](https://github.com/itsou
 Run: `node integrations/bitwarden-desktop-vault-ipc/example.mjs` (set `VAULT_IPC_REPO_PATH` to execute live `dist/index.js`).
 Measured on `integrations/bitwarden-desktop-vault-ipc/fixtures/vault-ipc-cases.json`: `0 / 6 -> 6 / 6` expected decisions matched (`2` approved, `4` blocked, `6 / 6` Jest tests passing).
 
+## Edge Function AI Workflow Guard (`lib/edge-function-ai-guard.ts`)
+
+`EdgeFunctionAiGuard` and `redactSensitiveText` guard Supabase-style Edge Function AI endpoints and React clients by denying unauthenticated/missing-tenant callers by default, enforcing `maxPromptChars` and `timeoutMs` bounds, redacting API keys/bearer tokens/emails/phone numbers before model calls and in audit logs, validating structured agent output against `requiredFields`, and emitting typed `viewState` (`ready` / `invalid` / `retry`) with exact count conservation (`total === allowed + blocked + failed`).
+
+```bash
+npx jest --watchman=false __tests__/lib/edge-function-ai-guard.test.ts
+```
+
+Measured on the 12-case eval suite (`evaluateEdgeGuardSuite`): unguarded passthrough baseline **`0 / 12`** -> `EdgeFunctionAiGuard` **`12 / 12`** (`conservationOk: true`, `leakedSecrets: 0`, `7 / 7` Jest tests passing). Limits: pure in-memory TypeScript guard using injected `invokeAgent` callbacks; rate limiting, persistent audit tables, and live provider retries run in the hosting runtime.
+
 
 
 
