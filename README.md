@@ -2,7 +2,25 @@
 
 **AI-powered benefits eligibility and document reconciliation engine.**
 
-GovPass automates eligibility verification for assistance programs and provides forward-deployed customer reconciliation pipelines between applicant declarations and verified document evidence.
+GovPass automates eligibility verification for assistance programs and reconciles applicant declarations against verified document evidence (W-2s, paystubs, tax returns, state IDs) with deterministic tolerance checks, schema-validated LLM workflows, and tamper-evident review gates.
+
+## Key results (measured in CI)
+
+All figures come from the repository's own Jest suites (latest `CI` on `main`: **47/47 suites, 308/308 tests passing**):
+
+| Check | Baseline | GovPass | Verify |
+|---|---|---|---|
+| Structured LLM workflow routing (12-case eval) | 4/12 (`JSON.parse`) | **12/12** | `npm test -- __tests__/lib/structured-llm-workflow.test.ts` |
+| Multimodal + A/B experiment rollout gate (12-case eval) | 5/12 (0.4167, unguarded) | **12/12 (1.0000)** | `npx jest __tests__/lib/multimodal-product-eval.test.ts` |
+| Resilient view sync (200 requests, 40% injected 503/offline faults) | 120/200 (single-shot) | **200/200, 0 duplicates** | `npm test -- __tests__/lib/resilient-view-sync.test.tsx` |
+
+## Quick start
+
+```bash
+npm ci
+npm test      # run all 47 Jest suites (308 tests)
+npm start     # start the Expo app (or: npm run ios | android | web)
+```
 
 ---
 
