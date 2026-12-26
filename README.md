@@ -985,6 +985,16 @@ npx jest --watchman=false __tests__/lib/edge-function-ai-guard.test.ts
 
 Measured on the 12-case eval suite (`evaluateEdgeGuardSuite`): unguarded passthrough baseline **`0 / 12`** -> `EdgeFunctionAiGuard` **`12 / 12`** (`conservationOk: true`, `leakedSecrets: 0`, `7 / 7` Jest tests passing). Limits: pure in-memory TypeScript guard using injected `invokeAgent` callbacks; rate limiting, persistent audit tables, and live provider retries run in the hosting runtime.
 
+## Accessible Multi-State Form Auditor (`lib/accessible-form-audit.ts`)
+
+`auditAccessibleForm`, `auditRemoteFormSchema`, `contrastRatio`, and `runAccessibleFormEvalSuite` validate React/TypeScript form descriptors for WCAG AA contrast (`4.5:1` normal, `3.0:1` large), `44px` minimum touch targets, accessible labels, linked `aria-live` error messages, horizontal viewport overflow, all four UI states (`loading`, `empty`, `error`, `permissionDenied`), and sensitive health/PII telemetry-key bans.
+
+```bash
+npx jest --watchman=false __tests__/lib/accessible-form-audit.test.ts
+```
+
+Measured on the 12-case deterministic suite (`runAccessibleFormEvalSuite`): naive field-id/type baseline **`2 / 12`** -> `auditAccessibleForm` **`12 / 12`** (`7 / 7` Jest tests passing in `1.23 s`). Limits: audits declarative form descriptors and injected async schema loaders offline; does not inspect live DOM focus order or screen-reader announcements in a browser.
+
 
 
 
