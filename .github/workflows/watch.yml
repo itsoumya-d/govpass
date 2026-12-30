@@ -1,0 +1,47 @@
+name: Daily Source Watch
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check official sources
+        id: check
+        run: |
+          python3 scripts/watch.py > /tmp/watch_result.json || true
+          cat /tmp/watch_result.json
+          if [ -n "$(git status --porcelain watch/)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            SUMMARY=$(python3 -c 'import json; d=json.load(open("/tmp/watch_result.json")); print(", ".join(d.get("changed", [])) or "sources")')
+            echo "summary=$SUMMARY" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit watch updates and open review issue
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add watch/
+          git commit -m "chore(watch): record source change (${{ steps.check.outputs.summary }})"
+          git push
+          gh issue create \
+            --title "Source changed: ${{ steps.check.outputs.summary }}" \
+            --body "Daily source watch detected content changes in: ${{ steps.check.outputs.summary }}. Review the diff files under \`watch/\` before updating any eligibility rule. No rules were edited automatically."

@@ -995,6 +995,19 @@ npx jest --watchman=false __tests__/lib/accessible-form-audit.test.ts
 
 Measured on the 12-case deterministic suite (`runAccessibleFormEvalSuite`): naive field-id/type baseline **`2 / 12`** -> `auditAccessibleForm` **`12 / 12`** (`7 / 7` Jest tests passing in `1.23 s`). Limits: audits declarative form descriptors and injected async schema loaders offline; does not inspect live DOM focus order or screen-reader announcements in a browser.
 
+## How it stays current
+
+- **What is watched:** `sources.lock.json` tracks 5 official US federal benefit pages referenced by `lib/eligibility-engine.ts` (SNAP, Medicaid/CHIP, EITC, WIC, and SSI).
+- **When it runs:** `.github/workflows/watch.yml` runs `python3 scripts/watch.py` daily at `06:00 UTC` (`cron: '0 6 * * *'`) and on manual `workflow_dispatch`.
+- **Human approval required:** `scripts/watch.py` never edits an eligibility rule. When normalized page text changes, it writes a dated diff under `watch/<country>/<YYYY-MM-DD>.json`, updates `watch/latest.json`, and opens a GitHub issue (`Source changed: <ids>`) for human review. Upstream timeouts or HTTP failures are logged to the job summary and retried the next morning so the workflow exits `0`.
+- **Runtime staleness warning:** `checkSourceFreshness` (`lib/source-watch.ts`) reads the configured `country` and `timeZone` (defaulting to the runtime system time zone) and warns when bundled rules predate the newest entry in `watch/latest.json`.
+
+```bash
+npx jest --watchman=false __tests__/lib/source-watch.test.ts
+```
+
+Limits: checks static HTML text only without executing JavaScript-rendered portals; does not connect to live notification webhooks.
+
 
 
 
