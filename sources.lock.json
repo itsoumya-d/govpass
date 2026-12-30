@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "us-benefits-snap",
+      "country": "US",
+      "topic": "SNAP eligibility and enrollment",
+      "source_url": "https://www.benefits.gov/benefit/361",
+      "sha256": "",
+      "rules_updated_at": "2026-01-01"
+    },
+    {
+      "id": "us-healthcare-medicaid",
+      "country": "US",
+      "topic": "Medicaid and CHIP eligibility",
+      "source_url": "https://www.healthcare.gov/medicaid-chip/",
+      "sha256": "",
+      "rules_updated_at": "2026-01-01"
+    },
+    {
+      "id": "us-irs-eitc",
+      "country": "US",
+      "topic": "Earned Income Tax Credit rules",
+      "source_url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit",
+      "sha256": "",
+      "rules_updated_at": "2026-01-01"
+    },
+    {
+      "id": "us-usda-wic",
+      "country": "US",
+      "topic": "WIC eligibility guidance",
+      "source_url": "https://www.fns.usda.gov/wic",
+      "sha256": "",
+      "rules_updated_at": "2026-01-01"
+    },
+    {
+      "id": "us-ssa-ssi",
+      "country": "US",
+      "topic": "Supplemental Security Income (SSI)",
+      "source_url": "https://www.ssa.gov/benefits/ssi/",
+      "sha256": "",
+      "rules_updated_at": "2026-01-01"
+    }
+  ]
+}
