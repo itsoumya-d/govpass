@@ -1,0 +1,447 @@
+{
+  "unit": "scorebinarypredictions",
+  "source": "lib/ml-experiment-evaluator.ts:scoreBinaryPredictions",
+  "cases": [
+    {
+      "name": "balanced_perfect",
+      "args": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0.9,
+          0.1,
+          0.8,
+          0.2
+        ],
+        0.5,
+        5
+      ],
+      "expected": {
+        "total": 4,
+        "tp": 2,
+        "fp": 0,
+        "tn": 2,
+        "fn": 0,
+        "accuracy": 1,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "positiveRate": 0.5,
+        "imbalanceRatio": 1,
+        "imbalanceWarning": false
+      }
+    },
+    {
+      "name": "mixed_errors",
+      "args": [
+        [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0.8,
+          0.3,
+          0.7,
+          0.2,
+          0.6,
+          0.4
+        ],
+        0.5,
+        5
+      ],
+      "expected": {
+        "total": 6,
+        "tp": 2,
+        "fp": 1,
+        "tn": 2,
+        "fn": 1,
+        "accuracy": 0.6667,
+        "precision": 0.6667,
+        "recall": 0.6667,
+        "f1": 0.6667,
+        "positiveRate": 0.5,
+        "imbalanceRatio": 1,
+        "imbalanceWarning": false
+      }
+    },
+    {
+      "name": "custom_threshold_high",
+      "args": [
+        [
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0.9,
+          0.7,
+          0.8,
+          0.2,
+          0.6
+        ],
+        0.75,
+        5
+      ],
+      "expected": {
+        "total": 5,
+        "tp": 1,
+        "fp": 1,
+        "tn": 1,
+        "fn": 2,
+        "accuracy": 0.4,
+        "precision": 0.5,
+        "recall": 0.3333,
+        "f1": 0.4,
+        "positiveRate": 0.6,
+        "imbalanceRatio": 1.5,
+        "imbalanceWarning": false
+      }
+    },
+    {
+      "name": "custom_threshold_low",
+      "args": [
+        [
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0.3,
+          0.35,
+          0.1,
+          0.8,
+          0.25
+        ],
+        0.3,
+        5
+      ],
+      "expected": {
+        "total": 5,
+        "tp": 2,
+        "fp": 1,
+        "tn": 2,
+        "fn": 0,
+        "accuracy": 0.8,
+        "precision": 0.6667,
+        "recall": 1,
+        "f1": 0.8,
+        "positiveRate": 0.4,
+        "imbalanceRatio": 1.5,
+        "imbalanceWarning": false
+      }
+    },
+    {
+      "name": "imbalanced_triggers_warning",
+      "args": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0.9,
+          0.1,
+          0.2,
+          0.3,
+          0.1,
+          0.2,
+          0.1
+        ],
+        0.5,
+        5
+      ],
+      "expected": {
+        "total": 7,
+        "tp": 1,
+        "fp": 0,
+        "tn": 6,
+        "fn": 0,
+        "accuracy": 1,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "positiveRate": 0.1429,
+        "imbalanceRatio": 6,
+        "imbalanceWarning": true
+      }
+    },
+    {
+      "name": "imbalanced_below_warning",
+      "args": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0.8,
+          0.1,
+          0.2,
+          0.1,
+          0.3
+        ],
+        0.5,
+        5
+      ],
+      "expected": {
+        "total": 5,
+        "tp": 1,
+        "fp": 0,
+        "tn": 4,
+        "fn": 0,
+        "accuracy": 1,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "positiveRate": 0.2,
+        "imbalanceRatio": 4,
+        "imbalanceWarning": false
+      }
+    },
+    {
+      "name": "empty_labels",
+      "args": [
+        [],
+        [],
+        0.5,
+        5
+      ],
+      "error": "MlExperimentError"
+    },
+    {
+      "name": "zero_threshold_all_positive",
+      "args": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        0,
+        5
+      ],
+      "expected": {
+        "total": 4,
+        "tp": 2,
+        "fp": 2,
+        "tn": 0,
+        "fn": 0,
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6667,
+        "positiveRate": 0.5,
+        "imbalanceRatio": 1,
+        "imbalanceWarning": false
+      }
+    },
+    {
+      "name": "limit_threshold_one_exact",
+      "args": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0.99,
+          0.5,
+          0
+        ],
+        1,
+        5
+      ],
+      "expected": {
+        "total": 4,
+        "tp": 1,
+        "fp": 0,
+        "tn": 2,
+        "fn": 1,
+        "accuracy": 0.75,
+        "precision": 1,
+        "recall": 0.5,
+        "f1": 0.6667,
+        "positiveRate": 0.5,
+        "imbalanceRatio": 1,
+        "imbalanceWarning": false
+      }
+    },
+    {
+      "name": "limit_all_same_class_infinity_ratio",
+      "args": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0.8,
+          0.2,
+          0.9
+        ],
+        0.5,
+        5
+      ],
+      "expected": {
+        "total": 3,
+        "tp": 2,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1,
+        "accuracy": 0.6667,
+        "precision": 1,
+        "recall": 0.6667,
+        "f1": 0.8,
+        "positiveRate": 1,
+        "imbalanceRatio": null,
+        "imbalanceWarning": true
+      }
+    },
+    {
+      "name": "negative_threshold_invalid",
+      "args": [
+        [
+          1,
+          0
+        ],
+        [
+          0.5,
+          0.5
+        ],
+        -0.1,
+        5
+      ],
+      "error": "MlExperimentError"
+    },
+    {
+      "name": "duplicate_scores_boundary_precision",
+      "args": [
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        0.5,
+        1
+      ],
+      "expected": {
+        "total": 6,
+        "tp": 3,
+        "fp": 3,
+        "tn": 0,
+        "fn": 0,
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6667,
+        "positiveRate": 0.5,
+        "imbalanceRatio": 1,
+        "imbalanceWarning": true
+      }
+    },
+    {
+      "name": "invalid_length_mismatch",
+      "args": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0.8,
+          0.2
+        ],
+        0.5,
+        5
+      ],
+      "error": "MlExperimentError"
+    },
+    {
+      "name": "invalid_non_binary_label",
+      "args": [
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          0.8,
+          0.5,
+          0.1
+        ],
+        0.5,
+        5
+      ],
+      "error": "MlExperimentError"
+    },
+    {
+      "name": "invalid_score_above_one",
+      "args": [
+        [
+          1,
+          0
+        ],
+        [
+          1.2,
+          0.2
+        ],
+        0.5,
+        5
+      ],
+      "error": "MlExperimentError"
+    },
+    {
+      "name": "invalid_negative_score",
+      "args": [
+        [
+          1,
+          0
+        ],
+        [
+          -0.01,
+          0.2
+        ],
+        0.5,
+        5
+      ],
+      "error": "MlExperimentError"
+    }
+  ]
+}
