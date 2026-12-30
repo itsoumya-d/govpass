@@ -1008,14 +1008,12 @@ npx jest --watchman=false __tests__/lib/source-watch.test.ts
 
 Limits: checks static HTML text only without executing JavaScript-rendered portals; does not connect to live notification webhooks.
 
+## Native core (Go)
 
+`go/scorebinarypredictions` is the Go version of `scoreBinaryPredictions` in `lib/ml-experiment-evaluator.ts`. It computes thresholded binary confusion-matrix counts, classification metrics rounded to four decimals, and class-imbalance warnings.
 
+Why native: It runs without a Node or Python runtime, uses strict Go types and standard-library checks, and returns explicit errors on invalid inputs or integer overflow.
 
+Run its tests: `cd go && go test -race ./...`
 
-
-
-
-
-
-
-
+Parity: the Go code and the original give the same answer on all 16 cases of `fixtures/scorebinarypredictions.json`, which `scripts/native_fixtures.mjs` writes by running the original.
