@@ -1,4 +1,34 @@
 {
   "schema_version": 1,
-  "countries": {}
+  "countries": {
+    "US": {
+      "latest_change_at": "2026-12-31T00:00:00Z",
+      "sources": {
+        "us-benefits-snap": {
+          "topic": "SNAP eligibility and enrollment",
+          "url": "https://www.benefits.gov/benefit/361",
+          "hash": "d0c5a2aaddf3e3679464a4d5b4dce4bd407452f9a92ce0b4993954b42ab246da",
+          "changed_at": "2026-12-31T00:00:00Z"
+        },
+        "us-healthcare-medicaid": {
+          "topic": "Medicaid and CHIP eligibility",
+          "url": "https://www.healthcare.gov/medicaid-chip/",
+          "hash": "e4ac0dc7f8f9aa435fbddf107c70952dce66cd863706cc4cc2730510e1c6bfc2",
+          "changed_at": "2026-12-31T00:00:00Z"
+        },
+        "us-irs-eitc": {
+          "topic": "Earned Income Tax Credit rules",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit",
+          "hash": "906ea8a25625bffc282f0f797b04a175481505e41d3fdc6d60e7401a5515d6a4",
+          "changed_at": "2026-12-31T00:00:00Z"
+        },
+        "us-usda-wic": {
+          "topic": "WIC eligibility guidance",
+          "url": "https://www.fns.usda.gov/wic",
+          "hash": "589c32f24239835ed03e83a0d3c43b2c509f520066438c0d2382bf186de2b4f7",
+          "changed_at": "2026-12-31T00:00:00Z"
+        }
+      }
+    }
+  }
 }

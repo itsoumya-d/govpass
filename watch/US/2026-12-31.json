@@ -1,0 +1,82 @@
+{
+  "country": "US",
+  "date": "2026-12-31",
+  "changes": [
+    {
+      "id": "us-benefits-snap",
+      "topic": "SNAP eligibility and enrollment",
+      "url": "https://www.benefits.gov/benefit/361",
+      "old_hash": "",
+      "new_hash": "d0c5a2aaddf3e3679464a4d5b4dce4bd407452f9a92ce0b4993954b42ab246da",
+      "changed_lines": [
+        "How to apply for food stamps (SNAP benefits) and check your balance | USAGov",
+        "Skip to main content",
+        "An official website of the United States government",
+        "Here's how you know",
+        "Here's how you know",
+        "Official websites use .gov",
+        "A .gov website belongs to an official government organization in the United States.",
+        "Secure .gov websites use HTTPS",
+        "A lock (",
+        "Lock"
+      ]
+    },
+    {
+      "id": "us-healthcare-medicaid",
+      "topic": "Medicaid and CHIP eligibility",
+      "url": "https://www.healthcare.gov/medicaid-chip/",
+      "old_hash": "",
+      "new_hash": "e4ac0dc7f8f9aa435fbddf107c70952dce66cd863706cc4cc2730510e1c6bfc2",
+      "changed_lines": [
+        "Medicaid & CHIP coverage | HealthCare.gov",
+        "Skip to main content",
+        "An official website of the United States government",
+        "Here's how you knowHere's how you know",
+        "Official websites use .gov",
+        "A .gov website belongs to an official government organization in the United States.",
+        "Secure .gov websites use HTTPS",
+        "A lock () or https:// means you've safely connected to the .gov website. Share sensitive information only on official, secure websites.",
+        "HealthCare.gov",
+        "Search"
+      ]
+    },
+    {
+      "id": "us-irs-eitc",
+      "topic": "Earned Income Tax Credit rules",
+      "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit",
+      "old_hash": "",
+      "new_hash": "906ea8a25625bffc282f0f797b04a175481505e41d3fdc6d60e7401a5515d6a4",
+      "changed_lines": [
+        "Earned Income Tax Credit (EITC) | Internal Revenue Service",
+        "Skip to main content",
+        "An official website of the United States government",
+        "Here's how you know",
+        "Official websites use .gov",
+        "A .gov website belongs to an official government organization in the United States.",
+        "Secure .gov websites use HTTPS",
+        "A lock",
+        "()",
+        "or https:// means you've safely connected to the .gov website. Share sensitive information only on official, secure websites."
+      ]
+    },
+    {
+      "id": "us-usda-wic",
+      "topic": "WIC eligibility guidance",
+      "url": "https://www.fns.usda.gov/wic",
+      "old_hash": "",
+      "new_hash": "589c32f24239835ed03e83a0d3c43b2c509f520066438c0d2382bf186de2b4f7",
+      "changed_lines": [
+        "WIC: USDA's Special Supplemental Nutrition Program for Women, Infants, and Children | Food and Nutrition Administration",
+        "Skip to main content",
+        "An official website of the United States government",
+        "Here's how you know",
+        "Here's how you know",
+        "Official websites use .gov",
+        "A .gov website belongs to an official government organization in the United States.",
+        "Secure .gov websites use HTTPS",
+        "A lock (",
+        "Lock"
+      ]
+    }
+  ]
+}
