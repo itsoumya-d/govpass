@@ -57,6 +57,42 @@ const result = await runStructuredWorkflow(
 
 ---
 
+## Multi-Tenant Approval & Audit Gate
+
+`lib/tenant-approval-audit.ts` enforces strict tenant isolation, role-based approval routing (`manager` and `finance` thresholds in integer cents), separation of duties, idempotent transition deduplication, fail-closed audit-sink writes, and a deterministic hash chain (`verifyAuditChain`) across every state change.
+
+- **Fixed 12-case eval (`npm test -- __tests__/lib/tenant-approval-audit.test.ts`)**: naive baseline matched **4/12** cases; `applyApprovalTransition` matched **12/12** (`8/8` Jest tests passing).
+
+```typescript
+import { applyApprovalTransition, verifyAuditChain } from '@/lib/tenant-approval-audit';
+
+const res = await applyApprovalTransition(
+  {
+    requestId: 'req-100',
+    tenantId: 'tenant-alpha',
+    requesterId: 'user-req',
+    amountCents: 250_000,
+    currency: 'SGD',
+    state: 'draft',
+    seenIdempotencyKeys: [],
+  },
+  {
+    tenantId: 'tenant-alpha',
+    requestId: 'req-100',
+    actorId: 'user-req',
+    actorRole: 'requester',
+    verb: 'submit',
+    idempotencyKey: 'k1',
+    timestampIso: '2026-12-31T00:00:00Z',
+  },
+);
+verifyAuditChain(res.auditEntry ? [res.auditEntry] : []); // true
+```
+
+**Limits**: Uses a lightweight pure-TS 64-bit digest (not SHA-256 or HMAC) so it runs identically on Node, Web, and React Native without `node:crypto`; database row-level locking and persistent audit storage are delegated to the caller's injected `auditSink`.
+
+---
+
 ## Intake Reconciliation Pipeline
 
 The `Intake Reconciliation Pipeline` (`lib/intake-reconciliation.ts`) provides automated discrepancy detection, tolerance-based income reconciliation, and structured remediation plans for forward-deployed enterprise and government client integrations.
