@@ -1,0 +1,38 @@
+{
+  "freshnessWarnings": [],
+  "accounts": [
+    { "id": "ACC-1", "balance": 1200, "arrears": 400, "weeklyIncome": 500, "essentialSpend": 480, "hardship": "FinancialHardship", "disputed": false },
+    { "id": "ACC-2", "balance": 900, "arrears": 200, "weeklyIncome": 450, "essentialSpend": 450, "hardship": "None", "disputed": false },
+    { "id": "ACC-3", "balance": 3200, "arrears": 800, "weeklyIncome": 600, "essentialSpend": 720, "hardship": "None", "disputed": false },
+    { "id": "ACC-4", "balance": 1500, "arrears": 500, "weeklyIncome": 520, "essentialSpend": 400, "hardship": "BreathingSpace", "disputed": false },
+    { "id": "ACC-5", "balance": 2000, "arrears": 100, "weeklyIncome": 700, "essentialSpend": 500, "hardship": "Vulnerability", "disputed": false },
+    { "id": "ACC-6", "balance": 800, "arrears": 300, "weeklyIncome": 650, "essentialSpend": 420, "hardship": "None", "disputed": true },
+    { "id": "ACC-7", "balance": 4500, "arrears": 900, "weeklyIncome": 550, "essentialSpend": 490, "hardship": "FinancialHardship", "disputed": true },
+    { "id": "ACC-8", "balance": 600, "arrears": 0, "weeklyIncome": 900, "essentialSpend": 400, "hardship": "None", "disputed": false },
+    { "id": "ACC-9", "balance": 2500, "arrears": 600, "weeklyIncome": 400, "essentialSpend": 410, "hardship": "BreathingSpace", "disputed": false }
+  ],
+  "applications": [
+    { "applicationId": "APP-01", "accountId": "ACC-1", "requestedBenefit": "utility-relief" },
+    { "applicationId": "APP-02", "accountId": "ACC-2", "requestedBenefit": "utility-relief" },
+    { "applicationId": "APP-03", "accountId": "ACC-3", "requestedBenefit": "emergency-grant" },
+    { "applicationId": "APP-04", "accountId": "ACC-4", "requestedBenefit": "debt-respite" },
+    { "applicationId": "APP-05", "accountId": "ACC-5", "requestedBenefit": "priority-support" },
+    { "applicationId": "APP-06", "accountId": "ACC-6", "requestedBenefit": "utility-relief" },
+    { "applicationId": "APP-07", "accountId": "ACC-7", "requestedBenefit": "emergency-grant" },
+    { "applicationId": "APP-08", "accountId": "ACC-8", "requestedBenefit": "standard-aid" },
+    { "applicationId": "APP-09", "accountId": "ACC-9", "requestedBenefit": "debt-respite" },
+    { "applicationId": "APP-10", "accountId": "ACC-MISSING", "requestedBenefit": "standard-aid" }
+  ],
+  "expectedCodes": {
+    "APP-01": "ELIGIBLE_FAST_TRACK",
+    "APP-02": "ELIGIBLE_FAST_TRACK",
+    "APP-03": "ELIGIBLE_FAST_TRACK",
+    "APP-04": "ELIGIBLE_FAST_TRACK",
+    "APP-05": "ELIGIBLE_FAST_TRACK",
+    "APP-06": "HOLD_DISPUTE_REVIEW",
+    "APP-07": "HOLD_DISPUTE_REVIEW",
+    "APP-08": "STANDARD_REVIEW",
+    "APP-09": "ELIGIBLE_FAST_TRACK",
+    "APP-10": "STANDARD_REVIEW"
+  }
+}

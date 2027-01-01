@@ -1064,3 +1064,8 @@ npx jest --watchman=false __tests__/lib/experiment-spec-validator.test.ts
 ```
 
 Limits: pure TypeScript with zero `node:` imports (runs on Node, Web, and React Native); validates declarative spec objects rather than allocating live traffic buckets.
+
+## Combined with `intercoll-repayment-ops` (`integrations/intercoll-repayment-ops/`)
+
+`govpass` calls [`intercoll-repayment-ops`](https://github.com/itsoumya-d/intercoll-repayment-ops)'s public `/health`, `/api/accounts`, and `/api/freshness` contract (or exported JSON snapshots) to screen benefit applications for hardship fast-tracking, active disputes, and stale rule packs (`2 / 10` standard baseline -> `10 / 10` matched, `7 / 7` Jest specs passing).
+Run tests: `npx jest --watchman=false __tests__/integrations/intercoll-repayment-ops.test.ts` (fixture summary: `node integrations/intercoll-repayment-ops/example.mjs`).
