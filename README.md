@@ -1053,3 +1053,14 @@ Why native: It runs without a Node or Python runtime, uses strict Go types and s
 Run its tests: `cd go && go test -race ./...`
 
 Parity: the Go code and the original give the same answer on all 16 cases of `fixtures/scorebinarypredictions.json`, which `scripts/native_fixtures.mjs` writes by running the original.
+
+## Server-Driven Experiment Spec Validator (`lib/experiment-spec-validator.ts`)
+
+`validateExperimentSpec` and `evaluateExperimentSpecs` validate server-driven UI experiment specs before rollout: unique variant IDs, weights summing to `100`, `rolloutPct` in `[0, 100]`, `minSampleSize` floors, allowlisted `componentKind` values, mandatory `fallbackId` on experimental components, non-empty guardrail metrics, and wrapped `specLoader` failures (`ExperimentSpecError`).
+
+```bash
+npx jest --watchman=false __tests__/lib/experiment-spec-validator.test.ts
+# 0 / 7 spec checks before -> 7 / 7 passing (checksTotal === checksPassed + checksFailed)
+```
+
+Limits: pure TypeScript with zero `node:` imports (runs on Node, Web, and React Native); validates declarative spec objects rather than allocating live traffic buckets.
