@@ -1069,3 +1069,11 @@ Limits: pure TypeScript with zero `node:` imports (runs on Node, Web, and React 
 
 `govpass` calls [`intercoll-repayment-ops`](https://github.com/itsoumya-d/intercoll-repayment-ops)'s public `/health`, `/api/accounts`, and `/api/freshness` contract (or exported JSON snapshots) to screen benefit applications for hardship fast-tracking, active disputes, and stale rule packs (`2 / 10` standard baseline -> `10 / 10` matched, `7 / 7` Jest specs passing).
 Run tests: `npx jest --watchman=false __tests__/integrations/intercoll-repayment-ops.test.ts` (fixture summary: `node integrations/intercoll-repayment-ops/example.mjs`).
+
+## Catalog Entity Reconciler (`lib/catalog-entity-reconciler.ts`)
+
+After this, operators and full-stack engineers can reconcile incoming supplier catalog records against canonical items with structured discrepancy verdicts using `npx jest --watchman=false __tests__/lib/catalog-entity-reconciler.test.ts` (or `reconcileCatalogBatch(incoming, { canonical, priceToleranceBps })`).
+
+Normalizes SKUs/units/ISO-4217 currencies, matches by exact SKU or deterministic token Jaccard similarity (integer basis points `0..10000`), enforces integer minor-unit pricing, flags `missing_sku`, `duplicate_entry`, `unit_mismatch`, `currency_mismatch`, `price_mismatch`, and `ambiguous_match`, and wraps `catalogLoader` failures as `CatalogReconcileError("SOURCE_ERROR")`.
+
+Measured on the 8-case reconciliation batch: `0 / 8` before (`Cannot find module '../../lib/catalog-entity-reconciler'`) -> **`8 / 8` classified** (`1` auto-merge, `1` new item, `6` flagged for review; `6 / 6` tests passing, zero new dependencies). Limits: pure TypeScript with zero `node:` imports; evaluates caller-supplied batches without querying live ERP/procurement APIs or embedding vectors.
